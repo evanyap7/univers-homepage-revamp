@@ -19,7 +19,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 :root {
-  /* Core Palette - Light Editorial Canvas (real Univers brand tokens) */
   --univ-bg-base: #F5F5F7;
   --univ-bg-surface: #FFFFFF;
   --univ-bg-surface-elevated: #FFFFFF;
@@ -27,7 +26,6 @@
   --univ-bg-card-hover: #FBFBFD;
   --univ-bg-glass: rgba(255, 255, 255, 0.78);
 
-  /* Borders & Dividers */
   --univ-border-subtle: #E7E7EC;
   --univ-border-medium: #D6D6DE;
   --univ-border-glow: rgba(122, 66, 234, 0.35);
@@ -50,13 +48,11 @@
   --univ-red: #C42F27;
   --univ-red-soft: #FCEBEA;
 
-  /* Typography Colors */
   --univ-text-primary: #17171F;
   --univ-text-secondary: #52525F;
   --univ-text-muted: #6B6B7B;
   --univ-text-on-accent: #FFFFFF;
 
-  /* Font Families */
   --font-heading: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
@@ -83,7 +79,6 @@
   --flow-duration-slow: 1.25s;
 }
 
-/* Base Reset & Typography */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -150,7 +145,6 @@ body::before {
   }
 }
 
-/* Typography Helpers */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
   color: var(--univ-text-primary);
@@ -168,9 +162,6 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--univ-purple);
 }
 
-/* ==========================================================================
-   DEVELOPER CREDIT BAR
-   ========================================================================== */
 .dev-credit-bar {
   display: none;
 }
@@ -191,7 +182,6 @@ h1, h2, h3, h4, h5, h6 {
   text-decoration: underline;
 }
 
-/* Container Framework */
 .container {
   max-width: var(--container-max);
   margin-left: auto;
@@ -279,9 +269,7 @@ h1, h2, h3, h4, h5, h6 {
   margin-bottom: 3.5rem;
 }
 
-/* Back-to-home link at the top of each dedicated sub-page (EnOS Stack,
-   Simulator, Sectors, Trust & Compliance, Calculator) — these used to be
-   anchors on one long homepage scroll and now live on their own page. */
+/* Back-to-home link at the top of each dedicated sub-page. */
 .subpage-back-link {
   display: inline-flex;
   align-items: center;
@@ -411,7 +399,6 @@ h1, h2, h3, .section-title, .hero-headline, .closing-headline {
   margin-right: auto;
 }
 
-/* Button & Interactive Component System */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -469,7 +456,6 @@ h1, h2, h3, .section-title, .hero-headline, .closing-headline {
   transform: translateX(3px);
 }
 
-/* Cards & Panels */
 .card-glass {
   background: #FFFFFF;
   border: 1px solid var(--univ-border-subtle);
@@ -488,9 +474,6 @@ h1, h2, h3, .section-title, .hero-headline, .closing-headline {
   box-shadow: 0 20px 40px -20px rgba(20, 20, 43, 0.18);
 }
 
-/* ==========================================================================
-   NAVIGATION BAR
-   ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
@@ -533,7 +516,6 @@ h1, h2, h3, .section-title, .hero-headline, .closing-headline {
   gap: 14px;
 }
 
-/* LANGUAGE SWITCHER */
 .lang-switcher {
   position: relative;
 }
@@ -622,14 +604,12 @@ h1, h2, h3, .section-title, .hero-headline, .closing-headline {
   font-weight: 700;
 }
 
-/* Compact "Demo" button, mobile-only — on phones the full "Talk to Us" CTA
-   used to be hidden inside the hamburger drawer, so scheduling a demo meant
-   scrolling all the way to the page bottom. This keeps it one tap away. */
+/* Compact "Demo" button, mobile-only, so scheduling a demo stays one tap away
+   on phones. */
 .nav-cta-mobile-visible {
   display: none;
 }
 
-/* MOBILE NAV TOGGLE & OFFCANVAS DRAWER */
 .mobile-nav-toggle {
   display: none;
   align-items: center;
@@ -685,9 +665,6 @@ body.nav-open {
   overflow: hidden;
 }
 
-/* ==========================================================================
-   ACT 1: HIGH-STAKES HERO
-   ========================================================================== */
 .hero-section {
   padding-top: clamp(60px, 8vw, 110px);
   padding-bottom: clamp(60px, 8vw, 100px);
@@ -919,7 +896,6 @@ body.nav-open {
   gap: 4px;
 }
 
-/* Closed-Loop Action Stream in Console */
 .action-log-stream {
   background: rgba(0, 0, 0, 0.25);
   border: 1px solid var(--univ-navy-line);
@@ -971,9 +947,6 @@ body.nav-open {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* ==========================================================================
-   ACT 3: THE TURN — 450 MILLION DEVICES. ONE LANGUAGE.
-   ========================================================================== */
 .turn-section {
   position: relative;
   background: linear-gradient(180deg, var(--univ-bg-base) 0%, rgba(122, 66, 234, 0.03) 50%, var(--univ-bg-base) 100%);
@@ -1055,9 +1028,6 @@ body.nav-open {
   font-size: 1rem;
 }
 
-/* ==========================================================================
-   ACT 6: INSTITUTIONAL SCALE & AUTHORITY — CONTROL ROOM BAND
-   ========================================================================== */
 .authority-section {
   background: var(--univ-navy);
   border-top: 1px solid var(--univ-navy-line);
@@ -1166,7 +1136,6 @@ body.nav-open {
   line-height: 1.5;
 }
 
-/* Client & Recognition Strip */
 .partner-marquee-section {
   padding: 32px 0;
   border-bottom: 1px solid var(--univ-border-subtle);
@@ -1224,9 +1193,6 @@ body.nav-open {
   color: var(--univ-purple);
 }
 
-/* ==========================================================================
-   BRAND STATEMENT — cinematic type-only moment
-   ========================================================================== */
 .statement-section {
   padding: clamp(100px, 14vw, 220px) 0;
   border-bottom: 1px solid var(--univ-border-subtle);
@@ -1244,9 +1210,6 @@ body.nav-open {
   color: var(--univ-text-primary);
 }
 
-/* ==========================================================================
-   ACT 3: THE INDUSTRIAL SHIFT: WHY DASHBOARDS FAILED
-   ========================================================================== */
 .market-signal-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1354,8 +1317,8 @@ body.nav-open {
   line-height: 1.5;
 }
 
-/* Compare list as a collapsed-by-default accordion — Overview was dumping
-   all four points per card at once; now only titles show until tapped. */
+/* Compare list as a collapsed-by-default accordion: only titles show until
+   tapped. */
 .compare-accordion {
   gap: 0;
   border-top: 1px solid var(--univ-border-subtle);
@@ -1451,10 +1414,6 @@ body.nav-open {
   color: var(--univ-text-secondary);
 }
 
-/* ==========================================================================
-   ACT 4: THE PHYSICAL AI ENGINE (PERCEIVE -> UNDERSTAND -> ORCHESTRATE)
-   Interactive 3-Stage Simulator
-   ========================================================================== */
 .engine-container {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
@@ -1587,7 +1546,6 @@ body.nav-open {
   position: relative;
 }
 
-/* Architecture Node Flow inside Canvas */
 .flow-nodes {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1623,7 +1581,6 @@ body.nav-open {
   font-weight: 600;
 }
 
-/* Live Simulation Console Text */
 .sim-live-stream {
   margin-top: 16px;
   padding: 12px;
@@ -1637,9 +1594,6 @@ body.nav-open {
   justify-content: space-between;
 }
 
-/* ==========================================================================
-   ACT 5: BUILT FOR CRITICAL INFRASTRUCTURE (SECTOR EXPLORER)
-   ========================================================================== */
 .sector-nav-pills {
   display: flex;
   justify-content: center;
@@ -1823,15 +1777,7 @@ body.nav-open {
   background: var(--univ-purple);
 }
 
-/* ==========================================================================
-   ACT 6: THE COMPOUNDING MOAT & HARDWARE (FLYWEEL & AMD AI BOX)
-   ========================================================================== */
-/* ==========================================================================
-   PLATFORM EXPLORE TEASERS
-   Compact cards linking out to the dedicated deep-dive pages (EnOS Stack,
-   Simulator, Sectors, Trust & Compliance, Calculator) that used to be full
-   sections stacked on this one long homepage.
-   ========================================================================== */
+/* Compact cards linking out to the dedicated deep-dive pages. */
 /* Flex-wrap + centered instead of a fixed 3-column grid — with 5 cards a
    3-up (or 2-up) grid always leaves one dangling empty cell on the last
    row; centering that incomplete row reads as intentional instead of a
@@ -1996,7 +1942,6 @@ body.nav-open {
   line-height: 1.5;
 }
 
-/* Hardware Feature Banner (EnOS AI Box powered by AMD at CES 2026) */
 .hardware-banner {
   background: var(--univ-purple-soft);
   border: 1px solid rgba(122, 66, 234, 0.25);
@@ -2044,9 +1989,6 @@ body.nav-open {
   text-align: center;
 }
 
-/* ==========================================================================
-   ACT 7: MISSION-CRITICAL COMPLIANCE VAULT
-   ========================================================================== */
 .compliance-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2095,10 +2037,6 @@ body.nav-open {
   height: 14px;
 }
 
-/* ==========================================================================
-   ACT 8: PORTFOLIO VALUE CALCULATOR & CONVERSION GATEWAY
-   Light Editorial Precision tokens with glassmorphic accents
-   ========================================================================== */
 .calc-section {
   padding-top: clamp(64px, 8vw, 100px);
   padding-bottom: clamp(60px, 8vw, 96px);
@@ -2128,7 +2066,6 @@ body.nav-open {
   font-weight: 500;
 }
 
-/* 1-Click Enterprise Presets Bar */
 .calc-presets-bar {
   display: flex;
   align-items: center;
@@ -2213,7 +2150,6 @@ body.nav-open {
   color: var(--univ-purple-dark);
 }
 
-/* Cockpit Grid */
 .calc-cockpit-grid {
   display: grid;
   grid-template-columns: 1.02fr 1.18fr;
@@ -2221,7 +2157,6 @@ body.nav-open {
   align-items: start;
 }
 
-/* Common Card Header */
 .calc-card-header {
   display: flex;
   align-items: center;
@@ -2285,7 +2220,6 @@ body.nav-open {
   animation: pulse-dot 1.8s infinite;
 }
 
-/* Left Card: Controls */
 .calc-controls-card {
   background: #FFFFFF;
   border: 1px solid var(--univ-border-subtle);
@@ -2321,7 +2255,6 @@ body.nav-open {
   border-radius: 4px;
 }
 
-/* Sector Cards */
 .calc-sector-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -2415,7 +2348,6 @@ body.nav-open {
   border-color: var(--univ-purple);
 }
 
-/* Sliders */
 .calc-slider-wrapper {
   position: relative;
   margin-bottom: 6px;
@@ -2463,7 +2395,6 @@ body.nav-open {
   margin-top: 6px;
 }
 
-/* Quick spend chips */
 .calc-spend-chips {
   display: flex;
   align-items: center;
@@ -2503,7 +2434,6 @@ body.nav-open {
   border-color: var(--univ-purple);
 }
 
-/* Scenario Toggle */
 .calc-scenario-group {
   margin-top: 24px;
   padding-top: 20px;
@@ -2575,7 +2505,6 @@ body.nav-open {
   box-shadow: 0 4px 12px rgba(122, 66, 234, 0.08);
 }
 
-/* Controls Footer */
 .calc-controls-footer {
   display: flex;
   justify-content: space-between;
@@ -2605,7 +2534,6 @@ body.nav-open {
   background: var(--univ-purple-soft);
 }
 
-/* Right Card: Executive Dashboard */
 .calc-dashboard-card {
   background: linear-gradient(180deg, #FFFFFF 0%, #FAFAFD 100%);
   border: 1.5px solid rgba(122, 66, 234, 0.2);
@@ -2626,7 +2554,6 @@ body.nav-open {
   background: linear-gradient(90deg, #7A42EA, #A984F1, #7A42EA);
 }
 
-/* Hero KPI */
 .calc-hero-kpi {
   background: var(--univ-purple-soft);
   border: 1px solid rgba(122, 66, 234, 0.2);
@@ -2680,7 +2607,6 @@ body.nav-open {
   margin: 0 auto;
 }
 
-/* 3 Core KPI Grid */
 .calc-kpi-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2727,7 +2653,6 @@ body.nav-open {
   text-overflow: ellipsis;
 }
 
-/* Granular Value Breakdown */
 .calc-breakdown-box {
   background: #FFFFFF;
   border: 1px solid var(--univ-border-subtle);
@@ -2859,7 +2784,6 @@ body.nav-open {
   color: var(--univ-text-muted);
 }
 
-/* 5-Year Cumulative ROI Chart */
 .calc-chart-box {
   background: #FFFFFF;
   border: 1px solid var(--univ-border-subtle);
@@ -2927,7 +2851,6 @@ body.nav-open {
   transform: translateY(-2px);
 }
 
-/* Action Buttons */
 .calc-action-buttons {
   display: flex;
   flex-direction: column;
@@ -2968,7 +2891,6 @@ body.nav-open {
   transform: translateY(-1px);
 }
 
-/* Floating Toast Notification */
 .calc-toast {
   position: fixed;
   bottom: 28px;
@@ -3000,7 +2922,6 @@ body.nav-open {
   }
 }
 
-/* Supporting Section: Methodology */
 .calc-methodology-section {
   background: var(--univ-bg-surface);
   border-top: 1px solid var(--univ-border-subtle);
@@ -3067,7 +2988,6 @@ body.nav-open {
   color: var(--univ-purple-dark);
 }
 
-/* Supporting Section: Case Evidence Proof */
 .calc-proof-section {
   background: var(--univ-bg-base);
 }
@@ -3167,7 +3087,6 @@ body.nav-open {
   text-decoration: underline;
 }
 
-/* Supporting Section: FAQ */
 .calc-faq-section {
   background: var(--univ-bg-surface);
   border-top: 1px solid var(--univ-border-subtle);
@@ -3179,7 +3098,6 @@ body.nav-open {
   margin-right: auto;
 }
 
-/* High-Intent Architecture Audit Banner */
 .calc-audit-section {
   padding-bottom: clamp(60px, 8vw, 110px);
 }
@@ -3270,7 +3188,6 @@ body.nav-open {
   color: rgba(255, 255, 255, 0.7);
 }
 
-/* Responsive Overrides */
 @media (max-width: 1024px) {
   .calc-cockpit-grid {
     grid-template-columns: 1fr;
@@ -3398,9 +3315,6 @@ body.nav-open {
   }
 }
 
-/* ==========================================================================
-   FOOTER
-   ========================================================================== */
 .site-footer {
   background: #FFFFFF;
   border-top: 1px solid var(--univ-border-subtle);
@@ -3535,7 +3449,6 @@ body.nav-open {
   transform: translateY(0);
 }
 
-/* Masked lines & words */
 .mask-line {
   display: block;
   overflow: hidden;
@@ -3599,7 +3512,6 @@ body.nav-open {
   transform: translate3d(0, 0, 0);
 }
 
-/* Fluid scroll reveal elements [data-rv] */
 [data-rv] {
   opacity: 0;
   will-change: opacity, transform;
@@ -3629,9 +3541,6 @@ body.nav-open {
 [data-rv-delay="3"] { transition-delay: 240ms; }
 [data-rv-delay="4"] { transition-delay: 320ms; }
 
-/* ==========================================================================
-   RESPONSIVE MEDIA QUERIES
-   ========================================================================== */
 @media (max-width: 1024px) {
   .engine-container,
   .sector-content-card,
@@ -3809,9 +3718,6 @@ body.nav-open {
   }
 }
 
-/* ==========================================================================
-   INTERACTIVE ENGINE: KINETIC CANVAS & KINETIC OBJECTS
-   ========================================================================== */
 .kinetic-canvas {
   position: fixed;
   top: 0;
@@ -3857,9 +3763,6 @@ main,
   z-index: 3;
 }
 
-/* ==========================================================================
-   INTERACTIVE CYBERNETIC CURSOR & DRAG TRAIL
-   ========================================================================== */
 @media (hover: hover) and (pointer: fine) {
   body.cyber-cursor-active {
     cursor: none;
@@ -3909,26 +3812,21 @@ main,
     display: none;
   }
 
-  /* Hovering Interactive Elements — same purple dot, just a bit bigger
-     and brighter. It used to switch to a solid white fill; standardizing
-     on one color everywhere the cursor appears. */
+  /* Hovering interactive elements: same purple dot, just a bit bigger and
+     brighter. */
   .cyber-cursor.is-hovering .cyber-cursor-dot {
     transform: translate(-50%, -50%) scale(1.6);
     box-shadow: 0 0 12px var(--univ-purple), 0 0 22px rgba(122, 66, 234, 0.5);
   }
 
-  /* Active Drag State — same purple dot again, largest scale of the
-     three states. Used to switch to solid green with a spinning dashed
-     ring; both retired for the same one-color standardization. */
+  /* Active drag state: same purple dot again, largest scale of the three
+     states. */
   .cyber-cursor.is-dragging .cyber-cursor-dot {
     transform: translate(-50%, -50%) scale(2);
     box-shadow: 0 0 16px var(--univ-purple), 0 0 30px rgba(122, 66, 234, 0.7);
   }
 }
 
-/* ==========================================================================
-   INTERACTIVE 3D PERSPECTIVE TILT & SPECULAR FLASHLIGHT
-   ========================================================================== */
 .tilt-card {
   perspective: 1000px;
   transform-style: preserve-3d;
@@ -3958,15 +3856,11 @@ main,
   opacity: 1;
 }
 
-/* ==========================================================================
-   MAGNETIC BUTTON EFFECT
-   ========================================================================== */
 .magnetic-target {
   transition: transform 0.15s cubic-bezier(0.25, 1, 0.5, 1);
   display: inline-flex;
 }
 
-/* Click Spark Burst */
 .click-burst-spark {
   position: fixed;
   pointer-events: none;
@@ -3986,7 +3880,6 @@ main,
   }
 }
 
-/* Radar Ripple Effect on Click */
 .radar-ping-wave {
   position: fixed;
   pointer-events: none;
@@ -4010,9 +3903,6 @@ main,
   }
 }
 
-/* ==========================================================================
-   CYBER HUD: FLOATING DOCK & CONTROLS
-   ========================================================================== */
 .cyber-hud {
   position: fixed;
   bottom: 24px;
@@ -4397,9 +4287,6 @@ main,
   line-height: 1.4;
 }
 
-/* ==========================================================================
-   GRID SURGE / STRESS TEST VISUAL PULSES
-   ========================================================================== */
 body.grid-surge-active {
   animation: gridSurgeAura 0.5s ease infinite alternate;
 }
@@ -4425,11 +4312,6 @@ body.grid-surge-active::after {
   100% { filter: contrast(1.06) brightness(1.02); }
 }
 
-/* ==========================================================================
-   INTERACTIVE TALLY & SCROLLING DIGIT ODOMETER ANIMATION
-   Mechanical slot-machine / rolling counter physics for statistics,
-   telemetry, KPIs, and calculator results.
-   ========================================================================== */
 .tally-number {
   display: inline-flex;
   align-items: baseline;
@@ -4479,7 +4361,6 @@ body.grid-surge-active::after {
   white-space: pre;
 }
 
-/* Landing glow flash */
 @keyframes tallyFlash {
   0% { text-shadow: 0 0 20px var(--univ-purple-light); }
   100% { text-shadow: none; }
@@ -4489,9 +4370,6 @@ body.grid-surge-active::after {
   animation: tallyFlash 0.7s ease-out;
 }
 
-/* ==========================================================================
-   DEMO BOOKING MODAL & CSV DATABASE ENGINE STYLES
-   ========================================================================== */
 .modal-backdrop {
   position: fixed;
   inset: 0;
@@ -4602,7 +4480,6 @@ body.grid-surge-active::after {
   margin-bottom: 24px;
 }
 
-/* Form controls */
 .form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -4700,7 +4577,6 @@ body.grid-surge-active::after {
   margin-top: 14px;
 }
 
-/* Success Confirmation Screen */
 .success-icon-wrap {
   width: 64px;
   height: 64px;
@@ -4784,7 +4660,6 @@ body.grid-surge-active::after {
   justify-content: center;
 }
 
-/* Leads Database Viewer */
 .leads-toolbar {
   display: flex;
   justify-content: space-between;
@@ -4875,12 +4750,8 @@ body.grid-surge-active::after {
   color: #00875A;
 }
 
-/* ==========================================================================
-   CHAPTER/SECTION PILLS
-   Lives inline inside .site-header's .nav-menu now (desktop: a row next
-   to the logo; mobile: stacked in the off-canvas drawer) — it used to be
-   a second sticky bar of its own, stacked beneath the header.
-   ========================================================================== */
+/* Lives inline inside .site-header's .nav-menu (desktop: a row next to the
+   logo; mobile: stacked in the off-canvas drawer). */
 .chapter-pills-wrap {
   display: flex;
   align-items: center;
@@ -4954,9 +4825,6 @@ body.grid-surge-active::after {
   animation: glow-pulse 3.1s var(--ease-organic) infinite;
 }
 
-/* ==========================================================================
-   ENOS™ PLATFORM ARCHITECTURE & STACK EXPLORER
-   ========================================================================== */
 .enos-stack-section {
   background: var(--univ-bg-base);
   position: relative;
@@ -5090,7 +4958,6 @@ body.grid-surge-active::after {
   margin: 0;
 }
 
-/* Detail Display Card */
 .stack-detail-panel {
   background: #FFFFFF;
   border: 1.5px solid var(--univ-border);
@@ -5251,7 +5118,6 @@ body.grid-surge-active::after {
   min-width: 0;
 }
 
-/* Interconnected Bridge Bars */
 .stack-bridge-bar,
 .simulator-bridge-bar {
   margin-top: 40px;
@@ -5278,9 +5144,6 @@ body.grid-surge-active::after {
   flex-wrap: wrap;
 }
 
-/* ==========================================================================
-   OFFICIAL CLIENT & PARTNER ECOSYSTEM SHOWCASE (2026 PPTX BLUEPRINT)
-   ========================================================================== */
 .client-ecosystem-section {
   padding: 80px 0 60px;
   background: var(--univ-bg-base);
@@ -5292,9 +5155,6 @@ body.grid-surge-active::after {
   margin-bottom: 36px;
 }
 
-/* ==========================================================================
-   ACT 4: PROOF — FLAGSHIP CASE STUDY & LOGO WALL
-   ========================================================================== */
 .proof-flagship-card {
   background: #FFFFFF;
   border: 1px solid var(--univ-border-subtle);
@@ -5493,9 +5353,6 @@ body.grid-surge-active::after {
 }
 
 
-/* ======================================================
-   KEY CLIENTS: Interactive Tab Selector + Metrics Panel
-   ====================================================== */
 .key-clients-interactive {
   margin-bottom: 52px;
 }
@@ -5571,7 +5428,6 @@ body.grid-surge-active::after {
   box-shadow: 0 2px 14px rgba(122, 66, 234, 0.35);
 }
 
-/* Detail panel */
 .kc-panel {
   background: linear-gradient(135deg, rgba(122,66,234,0.04) 0%, #ffffff 100%);
   border: 1.5px solid rgba(122, 66, 234, 0.22);
@@ -5649,9 +5505,6 @@ body.grid-surge-active::after {
   font-weight: 500;
 }
 
-/* ======================================================
-   PARTNERS: Infinite Dual-Row Marquee
-   ====================================================== */
 .partners-marquee-wrap {
   margin-top: 44px;
   margin-bottom: 44px;
@@ -5798,7 +5651,6 @@ body.grid-surge-active::after {
 
 
 
-/* Landmark Singapore Deployments Ribbon */
 .landmark-deployments-card {
   margin-top: 48px;
   background: linear-gradient(135deg, rgba(122, 66, 234, 0.04) 0%, rgba(255, 255, 255, 0.95) 100%);
@@ -5922,7 +5774,6 @@ body.grid-surge-active::after {
   }
 }
 
-/* World-Class Security & Certifications Extended Grid */
 .certifications-section-wrap {
   margin-top: 32px;
 }
@@ -5994,7 +5845,6 @@ body.grid-surge-active::after {
   opacity: 0.9;
 }
 
-/* Verified Awards & Industry Leadership Grid */
 .awards-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
@@ -6057,7 +5907,6 @@ body.grid-surge-active::after {
   margin: 0;
 }
 
-/* Corporate Governance Callout */
 .governance-callout-card {
   margin-top: 36px;
   background: #ffffff;
@@ -6135,9 +5984,6 @@ body.grid-surge-active::after {
   }
 }
 
-/* ==========================================================================
-   ACT 7: CINEMATIC CLOSE — FULL-BLEED AERIAL SOLAR CLOSE
-   ========================================================================== */
 .closing-section {
   position: relative;
   min-height: 75vh;
