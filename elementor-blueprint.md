@@ -1,7 +1,5 @@
 # Univers Elementor Implementation Blueprint
 **Target Stack:** WordPress 6.x + Elementor Pro 4.2+ (Hello Elementor Child Theme)  
-**Author:** AI Web Strategy & Engineering Pair  
-**Design System Origin:** [nextlevelbuilder/ui-ux-pro-max-skill](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)  
 **Aesthetic Profile:** Neo-Industrial Precision / High-Tech Governed Autonomy  
 
 ---
