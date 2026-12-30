@@ -7,27 +7,21 @@
   <meta name="description" content="See the EnOS™ platform in action: a live 3-stage simulation from edge sensor data to cloud intelligence to real-world action.">
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Live Operations Simulator | Univers">
   <meta property="og:description" content="Unofficial concept redesign inspired by univers.com and Univers' Brand Guidelines. Content sourced from Univers' public site and brand materials; not an official Univers property.">
   <meta property="og:type" content="website">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts (Google Fonts, per design-resources-for-developers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="index.css?v=flow-v13">
 </head>
 <body>
-  <!-- Interactive Kinetic Background Canvas -->
   <canvas id="kinetic-canvas" class="kinetic-canvas" aria-hidden="true"></canvas>
 
-  <!-- Interactive Cybernetic Cursor Elements -->
   <div id="cyber-cursor" class="cyber-cursor" aria-hidden="true">
     <div class="cyber-cursor-ring"></div>
     <div class="cyber-cursor-dot"></div>
@@ -41,12 +35,6 @@
 
 
 
-  <!-- ========================================================================
-       NAVIGATION BAR
-       One combined header: brand mark, the interactive chapter/section
-       pills (with scroll-spy + smooth-jump, wired in initChapterNav), and
-       the primary CTAs — previously split across two stacked sticky bars.
-       ======================================================================== -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo" aria-label="Univers Homepage">
@@ -127,9 +115,6 @@
 
 
   <main>
-    <!-- ========================================================================
-         ACT 6: 3-STAGE SIMULATOR (EDGE -> CLOUD -> EARTH)
-         ======================================================================== -->
     <section class="section" id="engine">
       <div class="container">
         <a href="index.html" class="subpage-back-link">
@@ -150,7 +135,6 @@
         </div>
 
         <div class="engine-container">
-          <!-- Step Tabs Column -->
           <div class="engine-steps" role="tablist" aria-label="EnOS Platform Layers">
 
             <button class="engine-step-tab active" id="tab-perceive" role="tab" aria-selected="true" aria-controls="panel-screen" data-step="1">
@@ -182,7 +166,6 @@
 
           </div>
 
-          <!-- Interactive Visualization Screen -->
           <div class="engine-screen" id="panel-screen" role="tabpanel">
             <div class="screen-topbar">
               <div class="screen-title" id="engine-stage-title">
@@ -225,7 +208,6 @@
           </div>
         </div>
 
-        <!-- Simulator Bridge Links ("Click into each other") -->
         <div class="simulator-bridge-bar">
           <div class="bridge-caption">
             <span data-i18n="simulatorPage.bridgeCaption">Wondering how these 3 stages translate to financial returns for your sector?</span>
@@ -240,9 +222,6 @@
 
   </main>
 
-  <!-- ========================================================================
-       SITE FOOTER
-       ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -321,9 +300,6 @@
     </div>
   </footer>
 
-  <!-- ========================================================================
-       INTERACTIVE DEMO BOOKING MODAL & CSV DATABASE ENGINE
-       ======================================================================== -->
   <div id="demo-modal-backdrop" class="modal-backdrop" hidden>
     <div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
       <button class="modal-close-btn" id="demo-modal-close" aria-label="Close demo dialog">
@@ -333,7 +309,6 @@
         </svg>
       </button>
 
-      <!-- Step 1: Booking Form -->
       <div id="demo-form-view" class="modal-view">
         <div class="modal-header">
           <div class="modal-badge">
@@ -388,7 +363,6 @@
         </form>
       </div>
 
-      <!-- Step 2: Confirmation / Follow-Through View -->
       <div id="demo-success-view" class="modal-view" hidden>
         <div class="success-icon-wrap">
           <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -439,7 +413,6 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="app.js?v=flow-v13"></script>
 </body>
 </html>

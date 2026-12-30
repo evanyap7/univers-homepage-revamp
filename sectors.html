@@ -7,27 +7,21 @@
   <meta name="description" content="Energy & Utilities, Built Environment, Transportation & Ports, and Industrial Manufacturing: how Univers runs four critical infrastructure sectors in real time.">
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Sectors We Serve | Univers">
   <meta property="og:description" content="Unofficial concept redesign inspired by univers.com and Univers' Brand Guidelines. Content sourced from Univers' public site and brand materials; not an official Univers property.">
   <meta property="og:type" content="website">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts (Google Fonts, per design-resources-for-developers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="index.css?v=flow-v13">
 </head>
 <body>
-  <!-- Interactive Kinetic Background Canvas -->
   <canvas id="kinetic-canvas" class="kinetic-canvas" aria-hidden="true"></canvas>
 
-  <!-- Interactive Cybernetic Cursor Elements -->
   <div id="cyber-cursor" class="cyber-cursor" aria-hidden="true">
     <div class="cyber-cursor-ring"></div>
     <div class="cyber-cursor-dot"></div>
@@ -41,12 +35,6 @@
 
 
 
-  <!-- ========================================================================
-       NAVIGATION BAR
-       One combined header: brand mark, the interactive chapter/section
-       pills (with scroll-spy + smooth-jump, wired in initChapterNav), and
-       the primary CTAs — previously split across two stacked sticky bars.
-       ======================================================================== -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo" aria-label="Univers Homepage">
@@ -127,11 +115,6 @@
 
 
   <main>
-    <!-- ========================================================================
-         ACT 7: BUILT FOR CRITICAL INFRASTRUCTURE (SECTOR EXPLORER)
-         Narrative Purpose: Tangible proof across the 4 core domains.
-         Real stats, verified case studies, and customer quotes.
-         ======================================================================== -->
     <section class="section" id="sectors">
       <div class="container">
         <a href="index.html" class="subpage-back-link">
@@ -150,7 +133,6 @@
           </p>
         </div>
 
-        <!-- Sector Pills Navigation -->
         <div class="sector-nav-pills" role="tablist">
           <button class="sector-pill active" data-sector="energy" role="tab" aria-selected="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
@@ -170,7 +152,6 @@
           </button>
         </div>
 
-        <!-- Dynamic Sector Card Content -->
         <div class="sector-content-card" id="sector-display">
           <div class="sector-info">
             <h3 id="sec-title">Energy &amp; Utilities: Real-Time Data for an Intermittent Grid</h3>
@@ -214,9 +195,6 @@
 
   </main>
 
-  <!-- ========================================================================
-       SITE FOOTER
-       ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -295,9 +273,6 @@
     </div>
   </footer>
 
-  <!-- ========================================================================
-       INTERACTIVE DEMO BOOKING MODAL & CSV DATABASE ENGINE
-       ======================================================================== -->
   <div id="demo-modal-backdrop" class="modal-backdrop" hidden>
     <div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
       <button class="modal-close-btn" id="demo-modal-close" aria-label="Close demo dialog">
@@ -307,7 +282,6 @@
         </svg>
       </button>
 
-      <!-- Step 1: Booking Form -->
       <div id="demo-form-view" class="modal-view">
         <div class="modal-header">
           <div class="modal-badge">
@@ -362,7 +336,6 @@
         </form>
       </div>
 
-      <!-- Step 2: Confirmation / Follow-Through View -->
       <div id="demo-success-view" class="modal-view" hidden>
         <div class="success-icon-wrap">
           <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -413,7 +386,6 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="app.js?v=flow-v13"></script>
 </body>
 </html>

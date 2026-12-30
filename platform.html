@@ -7,27 +7,21 @@
   <meta name="description" content="Explore the EnOS™ platform stack: physical connectivity, integrated data fabric, industrial intelligence, and the agentic control tower powering 1,070 GW of managed energy assets.">
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="EnOS™ Platform Architecture | Univers">
   <meta property="og:description" content="Unofficial concept redesign inspired by univers.com and Univers' Brand Guidelines. Content sourced from Univers' public site and brand materials; not an official Univers property.">
   <meta property="og:type" content="website">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts (Google Fonts, per design-resources-for-developers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="index.css?v=flow-v13">
 </head>
 <body>
-  <!-- Interactive Kinetic Background Canvas -->
   <canvas id="kinetic-canvas" class="kinetic-canvas" aria-hidden="true"></canvas>
 
-  <!-- Interactive Cybernetic Cursor Elements -->
   <div id="cyber-cursor" class="cyber-cursor" aria-hidden="true">
     <div class="cyber-cursor-ring"></div>
     <div class="cyber-cursor-dot"></div>
@@ -41,12 +35,6 @@
 
 
 
-  <!-- ========================================================================
-       NAVIGATION BAR
-       One combined header: brand mark, the interactive chapter/section
-       pills (with scroll-spy + smooth-jump, wired in initChapterNav), and
-       the primary CTAs — previously split across two stacked sticky bars.
-       ======================================================================== -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo" aria-label="Univers Homepage">
@@ -127,10 +115,7 @@
 
 
   <main>
-    <!-- ========================================================================
-         ACT 4: ENOS™ PLATFORM ARCHITECTURE & STACK EXPLORER
-         Interactive 4-Layer Technology Stack (From Univers Company Intro 2026, Slide 7)
-         ======================================================================== -->
+    <!-- Source: Univers Company Intro 2026, Slide 7 -->
     <section class="section enos-stack-section" id="enos-stack">
       <div class="container">
         <a href="index.html" class="subpage-back-link">
@@ -150,9 +135,7 @@
           </p>
         </div>
 
-        <!-- Stack Explorer Layout -->
         <div class="stack-explorer-layout">
-          <!-- Stack Navigation Selector (Vertical Layers) -->
           <div class="stack-layers-nav" role="tablist" aria-label="EnOS Platform Stack Layers">
 
             <button class="stack-layer-btn active" data-layer="4" role="tab" aria-selected="true" id="stack-btn-4">
@@ -201,7 +184,6 @@
 
           </div>
 
-          <!-- Dynamic Deep-Dive Display Card -->
           <div class="stack-detail-panel" id="stack-detail-card" aria-live="polite">
             <!-- Populated dynamically via JS with fallback initial content -->
             <div class="stack-card-inner">
@@ -257,7 +239,6 @@
           </div>
         </div>
 
-        <!-- Named Product: Bazefield (Renewable & BESS Asset Performance Management) -->
         <div class="hardware-banner" style="margin-top: 48px;">
           <div class="hardware-info">
             <div class="eyebrow" style="color: var(--univ-purple-dark);">
@@ -280,7 +261,6 @@
           </div>
         </div>
 
-        <!-- Section Bridge Bar -->
         <div class="stack-bridge-bar">
           <div class="bridge-caption">
             <span data-i18n="platformPage.bridgeCaption">Ready to see the EnOS™ stack processing real-time machine telemetry?</span>
@@ -300,9 +280,6 @@
 
   </main>
 
-  <!-- ========================================================================
-       SITE FOOTER
-       ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -381,9 +358,6 @@
     </div>
   </footer>
 
-  <!-- ========================================================================
-       INTERACTIVE DEMO BOOKING MODAL & CSV DATABASE ENGINE
-       ======================================================================== -->
   <div id="demo-modal-backdrop" class="modal-backdrop" hidden>
     <div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
       <button class="modal-close-btn" id="demo-modal-close" aria-label="Close demo dialog">
@@ -393,7 +367,6 @@
         </svg>
       </button>
 
-      <!-- Step 1: Booking Form -->
       <div id="demo-form-view" class="modal-view">
         <div class="modal-header">
           <div class="modal-badge">
@@ -448,7 +421,6 @@
         </form>
       </div>
 
-      <!-- Step 2: Confirmation / Follow-Through View -->
       <div id="demo-success-view" class="modal-view" hidden>
         <div class="success-icon-wrap">
           <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -499,7 +471,6 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="app.js?v=flow-v13"></script>
 </body>
 </html>

@@ -7,29 +7,23 @@
   <meta name="description" content="An unofficial concept redesign built from Univers' own Brand Guidelines: the Physical AI operating system for critical infrastructure, connecting on-the-ground operational technology with in-the-cloud intelligence. Not affiliated with or endorsed by Univers.">
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Univers · All Connected">
   <meta property="og:description" content="Unofficial concept redesign inspired by univers.com and Univers' Brand Guidelines. Content sourced from Univers' public site and brand materials; not an official Univers property.">
   <meta property="og:type" content="website">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts (Google Fonts, per design-resources-for-developers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="index.css?v=flow-v13">
 </head>
 <body>
-  <!-- Interactive Kinetic Background Canvas & Atmospheric Staging -->
   <canvas id="kinetic-canvas" class="kinetic-canvas" aria-hidden="true"></canvas>
   <div id="vignette" class="vignette-overlay" aria-hidden="true"></div>
   <div id="grain" class="grain-overlay" aria-hidden="true"></div>
 
-  <!-- Interactive Cybernetic Cursor Elements -->
   <div id="cyber-cursor" class="cyber-cursor" aria-hidden="true">
     <div class="cyber-cursor-ring"></div>
     <div class="cyber-cursor-dot"></div>
@@ -42,12 +36,6 @@
   </div>
 
 
-  <!-- ========================================================================
-       NAVIGATION BAR
-       One combined header: brand mark, the interactive chapter/section
-       pills (with scroll-spy + smooth-jump, wired in initChapterNav), and
-       the primary CTAs — previously split across two stacked sticky bars.
-       ======================================================================== -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="#" class="brand-logo" aria-label="Univers Homepage">
@@ -127,11 +115,6 @@
   </header>
 
   <main>
-    <!-- ========================================================================
-         ACT 1: HIGH-STAKES HERO
-         Narrative Purpose: Sharp, bold statement of the real Univers brand idea —
-         Unity through connection. Show live, real-time operational data.
-         ======================================================================== -->
     <section class="section hero-section" id="overview">
       <div class="container hero-grid">
         <div class="hero-content">
@@ -173,7 +156,6 @@
           </div>
         </div>
 
-        <!-- HERO INTERACTIVE TELEMETRY SIMULATOR -->
         <div class="hero-visual" data-rv="scale" data-rv-delay="2">
           <div class="telemetry-console">
             <div class="console-header">
@@ -212,7 +194,6 @@
                 </div>
               </div>
 
-              <!-- Stream of real-time operational data events -->
               <div class="action-log-stream" id="hero-log-stream" aria-live="polite">
                 <div class="action-log-item">
                   <span class="log-time mono-metric">[12:44:02.102]</span>
@@ -236,11 +217,6 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         ACT 2: THE INDUSTRIAL SHIFT (WHY MONITORING IS DEAD)
-         Narrative Purpose: Provoke the prospect. Dashboards notify you after
-         the failure happens; Univers pre-empts failure before it happens.
-         ======================================================================== -->
     <section class="section section-border-top" id="shift">
       <div class="section-scrim-ambient" aria-hidden="true"></div>
       <div class="conduit-flow-connector" aria-hidden="true">
@@ -286,7 +262,6 @@
         </div>
 
         <div class="shift-comparison-grid">
-          <!-- Fragmented Climate Action -->
           <div class="compare-card compare-legacy">
             <span class="compare-badge" data-i18n="home.shift.legacyBadge">Fragmented Operations</span>
             <h3 class="compare-heading" data-i18n="home.shift.legacyHeading">The Fragmentation Trap</h3>
@@ -350,7 +325,6 @@
             <span data-i18n="home.shift.theShift">The Shift</span>
           </div>
 
-          <!-- Univers Physical AI Card -->
           <div class="compare-card compare-autonomous">
             <span class="compare-badge" data-i18n="home.shift.unityBadge">Univers Physical AI</span>
             <h3 class="compare-heading" data-i18n="home.shift.unityHeading">Unity Through Connection</h3>
@@ -410,11 +384,6 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         ACT 3: THE TURN — 450 MILLION DEVICES. ONE LANGUAGE.
-         Narrative Purpose: The pivot from problem to breakthrough.
-         EnOS dissolves fragmentation by connecting physical assets to digital intelligence.
-         ======================================================================== -->
     <section class="section section-border-top turn-section" id="the-turn">
       <div class="section-scrim-ambient" aria-hidden="true"></div>
       <div class="conduit-flow-connector" aria-hidden="true">
@@ -467,11 +436,6 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         ACT 4: PROOF — FLAGSHIP PSA CASE STUDY & LOGO WALL
-         Narrative Purpose: Tangible proof from the world's most demanding physical
-         infrastructure operators.
-         ======================================================================== -->
     <section class="section section-border-top" id="clients">
       <div class="section-scrim-ambient" aria-hidden="true"></div>
       <div class="conduit-flow-connector" aria-hidden="true">
@@ -493,7 +457,6 @@
           </p>
         </div>
 
-        <!-- Flagship Case Study: PSA International -->
         <div class="proof-flagship-card" data-rv="scale">
           <div class="flagship-visual-wrap">
             <img src="assets/photos/ports-logistics-containers.jpg" alt="PSA International automated container terminal logistics" class="flagship-photo" loading="lazy">
@@ -534,7 +497,6 @@
           </div>
         </div>
 
-        <!-- Monochrome Enterprise Logo Wall -->
         <div class="client-teaser-logo-row" data-rv="fade" data-rv-delay="1">
           <div class="logo-tile"><img src="assets/logos/psa-international.png" alt="PSA International" loading="lazy"></div>
           <div class="logo-tile"><span class="logo-tile-wordmark" style="color:#D40511;">DHL</span></div>
@@ -555,10 +517,6 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         ACT 5: THE OPERATING MODEL — THE FLYWHEEL
-         Narrative Purpose: How the machine works. Connect → Measure → Manage → Transform.
-         ======================================================================== -->
     <section class="section section-border-top" id="flywheel">
       <div class="section-scrim-ambient" aria-hidden="true"></div>
       <div class="conduit-flow-connector" aria-hidden="true">
@@ -603,7 +561,6 @@
           </div>
         </div>
 
-        <!-- Edge Hardware Banner: Edge Loggers (DTU & HPU) -->
         <div class="hardware-banner">
           <div class="hardware-info">
             <div class="eyebrow" style="color: var(--univ-purple-dark);">
@@ -634,12 +591,6 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         ACT: PLATFORM EXPLORE TEASERS
-         The EnOS Stack, Simulator, Sectors, Trust & Compliance, and
-         Calculator each used to be a full section stacked on this one long
-         homepage — they're now their own pages, linked from here.
-         ======================================================================== -->
     <section class="section section-border-top" id="explore">
       <div class="section-scrim-ambient" aria-hidden="true"></div>
       <div class="conduit-flow-connector" aria-hidden="true">
@@ -720,9 +671,6 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         ACT 6: INSTITUTIONAL SCALE & AUTHORITY — CONTROL ROOM BAND
-         ======================================================================== -->
     <section class="authority-section" id="scale">
       <div class="section-scrim-ambient" aria-hidden="true"></div>
       <div class="conduit-flow-connector" aria-hidden="true">
@@ -765,11 +713,6 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         ACT 7: CINEMATIC CLOSE — FULL-BLEED AERIAL SOLAR CLOSE
-         Narrative Purpose: The final unforgettable brand impression.
-         Thesis reaffirmed + single high-intent conversion action.
-         ======================================================================== -->
     <section class="closing-section" id="contact">
       <div class="conduit-flow-connector" aria-hidden="true" style="margin-bottom: 24px;">
         <div class="conduit-node"></div>
@@ -809,9 +752,6 @@
   </main>
 
 
-  <!-- ========================================================================
-       SITE FOOTER
-       ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -893,9 +833,6 @@
 
 
 
-  <!-- ========================================================================
-       INTERACTIVE DEMO BOOKING MODAL & CSV DATABASE ENGINE
-       ======================================================================== -->
   <div id="demo-modal-backdrop" class="modal-backdrop" hidden>
     <div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
       <button class="modal-close-btn" id="demo-modal-close" aria-label="Close demo dialog">
@@ -905,7 +842,6 @@
         </svg>
       </button>
 
-      <!-- Step 1: Booking Form -->
       <div id="demo-form-view" class="modal-view">
         <div class="modal-header">
           <div class="modal-badge">
@@ -960,7 +896,6 @@
         </form>
       </div>
 
-      <!-- Step 2: Confirmation / Follow-Through View -->
       <div id="demo-success-view" class="modal-view" hidden>
         <div class="success-icon-wrap">
           <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -1011,7 +946,6 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="app.js?v=flow-v13"></script>
 </body>
 </html>

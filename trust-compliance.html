@@ -7,27 +7,21 @@
   <meta name="description" content="Univers' security architecture, certifications, and compliance posture for mission-critical infrastructure operators.">
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Trust & Compliance | Univers">
   <meta property="og:description" content="Unofficial concept redesign inspired by univers.com and Univers' Brand Guidelines. Content sourced from Univers' public site and brand materials; not an official Univers property.">
   <meta property="og:type" content="website">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts (Google Fonts, per design-resources-for-developers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="index.css?v=flow-v13">
 </head>
 <body>
-  <!-- Interactive Kinetic Background Canvas -->
   <canvas id="kinetic-canvas" class="kinetic-canvas" aria-hidden="true"></canvas>
 
-  <!-- Interactive Cybernetic Cursor Elements -->
   <div id="cyber-cursor" class="cyber-cursor" aria-hidden="true">
     <div class="cyber-cursor-ring"></div>
     <div class="cyber-cursor-dot"></div>
@@ -41,12 +35,6 @@
 
 
 
-  <!-- ========================================================================
-       NAVIGATION BAR
-       One combined header: brand mark, the interactive chapter/section
-       pills (with scroll-spy + smooth-jump, wired in initChapterNav), and
-       the primary CTAs — previously split across two stacked sticky bars.
-       ======================================================================== -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo" aria-label="Univers Homepage">
@@ -127,11 +115,6 @@
 
 
   <main>
-    <!-- ========================================================================
-         ACT 9: MISSION-CRITICAL SECURITY & COMPLIANCE VAULT
-         Narrative Purpose: Infrastructure buyers must pass rigorous IT/OT audits.
-         Show unassailable certifications.
-         ======================================================================== -->
     <section class="section" id="security">
       <div class="container">
         <a href="index.html" class="subpage-back-link">
@@ -153,7 +136,6 @@
 
         <!-- Dual Column: IT/OT Certifications & Global Compliance (Slide 10) -->
         <div class="cert-dual-column">
-          <!-- IT & OT Certifications Panel -->
           <div class="cert-category-panel">
             <h4>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
@@ -175,7 +157,6 @@
             </div>
           </div>
 
-          <!-- Global & Regional Compliance Panel -->
           <div class="cert-category-panel">
             <h4>
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -210,7 +191,6 @@
           </div>
 
           <div class="awards-grid">
-            <!-- Award 1: Gartner MQ Leader -->
             <div class="award-card">
               <div class="award-year-tag">2025 LEADER</div>
               <div class="award-logo-wrap">
@@ -220,7 +200,6 @@
               <p class="award-desc" data-i18n="trustPage.award1Desc">Recognized in the Leader's Quadrant for Global Industrial IoT Platforms for completeness of vision and ability to execute. Also named a sample vendor in two 2026 Gartner® Hype Cycle™ reports, for Digital Grid and Power/Utility IT.</p>
             </div>
 
-            <!-- Award 2: UN Global Compact -->
             <div class="award-card">
               <div class="award-year-tag">2024 SUSTAINABLE TECH</div>
               <div class="award-logo-wrap">
@@ -230,7 +209,6 @@
               <p class="award-desc" data-i18n="trustPage.award2Desc">Awarded Best Sustainable Solution for measurable contribution to global clean energy transition and climate technology innovation.</p>
             </div>
 
-            <!-- Award 3: SEAL Sustainable Innovation -->
             <div class="award-card">
               <div class="award-year-tag">SEAL AWARDS</div>
               <div class="award-logo-wrap">
@@ -240,7 +218,6 @@
               <p class="award-desc" data-i18n="trustPage.award3Desc">Honoring the EnOS Ark™ Energy, Resource, and Carbon Management platform for impactful sustainability outcomes.</p>
             </div>
 
-            <!-- Award 4: Reuters Global Energy Transition -->
             <div class="award-card">
               <div class="award-year-tag">2025 REUTERS</div>
               <div class="award-logo-wrap">
@@ -250,14 +227,12 @@
               <p class="award-desc" data-i18n="trustPage.award4Desc">Recognized in the Technology Whitespace category at the 2025 Reuters Global Energy Transition Awards for EnOS™ Microgrid.</p>
             </div>
 
-            <!-- Award 5: NextGen Tech 30 -->
             <div class="award-card">
               <div class="award-year-tag">2025 NEXTGEN TECH</div>
               <div class="award-title">NextGen Tech 30</div>
               <p class="award-desc" data-i18n="trustPage.award5Desc">Awarded the NextGen Tech 30 for strong scaling, institutional governance, and sustained global industrial impact.</p>
             </div>
 
-            <!-- Award 6: AI Renewables & Smart Cities -->
             <div class="award-card">
               <div class="award-year-tag">2026 IMPACT</div>
               <div class="award-title" data-i18n="trustPage.award6Title">AI Renewables &amp; Smart City Energy</div>
@@ -278,9 +253,6 @@
 
   </main>
 
-  <!-- ========================================================================
-       SITE FOOTER
-       ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -359,9 +331,6 @@
     </div>
   </footer>
 
-  <!-- ========================================================================
-       INTERACTIVE DEMO BOOKING MODAL & CSV DATABASE ENGINE
-       ======================================================================== -->
   <div id="demo-modal-backdrop" class="modal-backdrop" hidden>
     <div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
       <button class="modal-close-btn" id="demo-modal-close" aria-label="Close demo dialog">
@@ -371,7 +340,6 @@
         </svg>
       </button>
 
-      <!-- Step 1: Booking Form -->
       <div id="demo-form-view" class="modal-view">
         <div class="modal-header">
           <div class="modal-badge">
@@ -426,7 +394,6 @@
         </form>
       </div>
 
-      <!-- Step 2: Confirmation / Follow-Through View -->
       <div id="demo-success-view" class="modal-view" hidden>
         <div class="success-icon-wrap">
           <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -477,7 +444,6 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="app.js?v=flow-v13"></script>
 </body>
 </html>

@@ -7,27 +7,21 @@
   <meta name="description" content="See who Univers works with: key enterprise clients, verified outcomes, strategic partners, and landmark Singapore deployments.">
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Clients & Partners | Univers">
   <meta property="og:description" content="Unofficial concept redesign inspired by univers.com and Univers' Brand Guidelines. Content sourced from Univers' public site and brand materials; not an official Univers property.">
   <meta property="og:type" content="website">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts (Google Fonts, per design-resources-for-developers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="index.css?v=flow-v13">
 </head>
 <body>
-  <!-- Interactive Kinetic Background Canvas -->
   <canvas id="kinetic-canvas" class="kinetic-canvas" aria-hidden="true"></canvas>
 
-  <!-- Interactive Cybernetic Cursor Elements -->
   <div id="cyber-cursor" class="cyber-cursor" aria-hidden="true">
     <div class="cyber-cursor-ring"></div>
     <div class="cyber-cursor-dot"></div>
@@ -41,9 +35,6 @@
 
 
 
-  <!-- ========================================================================
-       NAVIGATION BAR
-       ======================================================================== -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo" aria-label="Univers Homepage">
@@ -124,11 +115,6 @@
 
 
   <main>
-    <!-- ========================================================================
-         CLIENTS & PARTNERS
-         Everything about who Univers works with lives on its own tab now —
-         it used to be lumped into the Overview homepage.
-         ======================================================================== -->
     <section class="section" id="clients-page-hero" style="padding-bottom: 0;">
       <div class="container">
         <a href="index.html" class="subpage-back-link">
@@ -152,9 +138,7 @@
 
     <section class="client-ecosystem-section" id="clients">
       <div class="container">
-        <!-- Key Clients: Interactive Tab Selector + Expandable Metrics Panel -->
         <div class="key-clients-interactive">
-          <!-- Tab Selector Row -->
           <div class="kc-tab-row" role="tablist" aria-label="Key enterprise clients">
             <button class="kc-tab active" data-client="psa" role="tab" aria-selected="true">
               <img src="assets/logos/psa-international.png" alt="PSA International" class="kc-tab-logo">
@@ -182,7 +166,6 @@
             </button>
           </div>
 
-          <!-- Active Client Detail Panel -->
           <div class="kc-panel" id="kc-panel">
             <div class="kc-panel-inner">
               <div class="kc-panel-left">
@@ -208,11 +191,9 @@
           </div>
         </div>
 
-        <!-- Partners: Infinite Dual-Row Auto-Scrolling Marquee -->
         <div class="partners-marquee-wrap">
           <div class="partners-marquee-label" data-i18n="clientsPage.partnersLabel">Strategic Advisory, Technology &amp; Energy Partners</div>
 
-          <!-- Row 1 — scrolls left -->
           <div class="marquee-outer">
             <div class="marquee-fade marquee-fade-l"></div>
             <div class="marquee-fade marquee-fade-r"></div>
@@ -249,7 +230,6 @@
             </div>
           </div>
 
-          <!-- Row 2 — scrolls right -->
           <div class="marquee-outer" style="margin-top: 12px;">
             <div class="marquee-fade marquee-fade-l"></div>
             <div class="marquee-fade marquee-fade-r"></div>
@@ -277,7 +257,6 @@
           </div>
         </div>
 
-        <!-- Landmark Singapore Deployments Card -->
         <div class="landmark-deployments-card">
           <div class="landmark-header-row">
             <span class="sg-flag-badge" data-i18n="clientsPage.sgFlagBadge">🇸🇬 SINGAPORE SMART NATION &amp; LANDMARK DEPLOYMENTS</span>
@@ -356,9 +335,6 @@
     </section>
   </main>
 
-  <!-- ========================================================================
-       SITE FOOTER
-       ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -437,9 +413,6 @@
     </div>
   </footer>
 
-  <!-- ========================================================================
-       INTERACTIVE DEMO BOOKING MODAL & CSV DATABASE ENGINE
-       ======================================================================== -->
   <div id="demo-modal-backdrop" class="modal-backdrop" hidden>
     <div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
       <button class="modal-close-btn" id="demo-modal-close" aria-label="Close demo dialog">
@@ -449,7 +422,6 @@
         </svg>
       </button>
 
-      <!-- Step 1: Booking Form -->
       <div id="demo-form-view" class="modal-view">
         <div class="modal-header">
           <div class="modal-badge">
@@ -504,7 +476,6 @@
         </form>
       </div>
 
-      <!-- Step 2: Confirmation / Follow-Through View -->
       <div id="demo-success-view" class="modal-view" hidden>
         <div class="success-icon-wrap">
           <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -555,7 +526,6 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="app.js?v=flow-v13"></script>
 </body>
 </html>
