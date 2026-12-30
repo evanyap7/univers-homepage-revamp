@@ -7,27 +7,21 @@
   <meta name="description" content="Estimate your portfolio's uptime, savings, and carbon abatement upside with the Univers impact calculator.">
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Operational Impact Calculator | Univers">
   <meta property="og:description" content="Unofficial concept redesign inspired by univers.com and Univers' Brand Guidelines. Content sourced from Univers' public site and brand materials; not an official Univers property.">
   <meta property="og:type" content="website">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts (Google Fonts, per design-resources-for-developers) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="index.css?v=calc-revamp-v1">
 </head>
 <body>
-  <!-- Interactive Kinetic Background Canvas -->
   <canvas id="kinetic-canvas" class="kinetic-canvas" aria-hidden="true"></canvas>
 
-  <!-- Interactive Cybernetic Cursor Elements -->
   <div id="cyber-cursor" class="cyber-cursor" aria-hidden="true">
     <div class="cyber-cursor-ring"></div>
     <div class="cyber-cursor-dot"></div>
@@ -41,12 +35,6 @@
 
 
 
-  <!-- ========================================================================
-       NAVIGATION BAR
-       One combined header: brand mark, the interactive chapter/section
-       pills (with scroll-spy + smooth-jump, wired in initChapterNav), and
-       the primary CTAs — previously split across two stacked sticky bars.
-       ======================================================================== -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo" aria-label="Univers Homepage">
@@ -127,12 +115,6 @@
 
 
   <main>
-    <!-- ========================================================================
-         EXECUTIVE VALUE REALIZATION & PORTFOLIO MODELER
-         Narrative Purpose: Self-qualification & financial validation for C-suite
-         and infrastructure asset managers. Delivers immediate, credible ROI models
-         calibrated against 1,070 GW of operational telemetry.
-         ======================================================================== -->
     <section class="section calc-section" id="calculator">
       <div class="container">
         <a href="index.html" class="subpage-back-link">
@@ -140,7 +122,6 @@
           <span data-i18n="clientsPage.backLink">Back to Univers</span>
         </a>
 
-        <!-- Header -->
         <div class="section-header text-center">
           <div class="eyebrow calc-live-badge">
             <span class="pulse-dot"></span>
@@ -156,7 +137,6 @@
           </p>
         </div>
 
-        <!-- 1-Click Enterprise Benchmark Presets Bar -->
         <div class="calc-presets-bar" aria-label="Enterprise Benchmark Archetypes">
           <div class="calc-presets-header">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
@@ -186,23 +166,19 @@
           </div>
         </div>
 
-        <!-- The Main Interactive Calculator Cockpit -->
         <div class="calc-cockpit-grid">
-          <!-- LEFT COLUMN: Portfolio Parameters & Levers -->
           <div class="calc-controls-card">
             <div class="calc-card-header">
               <span class="calc-card-step">01</span>
               <h2 class="calc-card-title">Portfolio Parameters &amp; Baseline</h2>
             </div>
 
-            <!-- Sector Selection -->
             <div class="calc-form-group">
               <div class="calc-label-row">
                 <label class="calc-label" id="calc-sector-label" data-i18n="calcPage.sectorLabel">Primary Asset Sector</label>
                 <span class="calc-helper-tip">Select operational profile</span>
               </div>
               <div class="calc-sector-cards" role="tablist" aria-labelledby="calc-sector-label">
-                <!-- Sector: Energy -->
                 <button type="button" class="calc-sector-card calc-sector-pill" data-sector="energy" role="tab" aria-selected="false">
                   <div class="calc-sector-card-top">
                     <div class="calc-sector-icon">
@@ -216,7 +192,6 @@
                   </div>
                 </button>
 
-                <!-- Sector: Buildings (Active default) -->
                 <button type="button" class="calc-sector-card calc-sector-pill active" data-sector="buildings" role="tab" aria-selected="true">
                   <div class="calc-sector-card-top">
                     <div class="calc-sector-icon">
@@ -230,7 +205,6 @@
                   </div>
                 </button>
 
-                <!-- Sector: Logistics -->
                 <button type="button" class="calc-sector-card calc-sector-pill" data-sector="logistics" role="tab" aria-selected="false">
                   <div class="calc-sector-card-top">
                     <div class="calc-sector-icon">
@@ -244,7 +218,6 @@
                   </div>
                 </button>
 
-                <!-- Sector: Manufacturing -->
                 <button type="button" class="calc-sector-card calc-sector-pill" data-sector="manufacturing" role="tab" aria-selected="false">
                   <div class="calc-sector-card-top">
                     <div class="calc-sector-icon">
@@ -268,7 +241,6 @@
               </select>
             </div>
 
-            <!-- Asset Scale Slider -->
             <div class="calc-form-group">
               <div class="calc-label-row">
                 <label for="calc-scale-slider" class="calc-label" data-i18n="calcPage.scaleLabel">Asset Scale / Volume</label>
@@ -284,7 +256,6 @@
               </div>
             </div>
 
-            <!-- Annual Spend Slider -->
             <div class="calc-form-group">
               <div class="calc-label-row">
                 <label for="calc-spend-slider" class="calc-label" data-i18n="calcPage.spendLabel">Current Annual Energy &amp; O&amp;M Spend</label>
@@ -299,7 +270,6 @@
                   <span>$50M</span>
                 </div>
               </div>
-              <!-- Quick spend chips -->
               <div class="calc-spend-chips" aria-label="Quick select spend amount">
                 <span class="spend-chips-label">Quick select:</span>
                 <button type="button" class="calc-spend-chip" data-spend="5">$5M</button>
@@ -309,7 +279,6 @@
               </div>
             </div>
 
-            <!-- Optimization Scenario Switch -->
             <div class="calc-form-group calc-scenario-group">
               <div class="calc-label-row">
                 <label class="calc-label">Deployment Architecture Scenario</label>
@@ -333,7 +302,6 @@
               </div>
             </div>
 
-            <!-- Controls Footer Actions -->
             <div class="calc-controls-footer">
               <button type="button" class="calc-btn-ghost" id="btn-share-calc" title="Copy shareable configuration link">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
@@ -346,7 +314,6 @@
             </div>
           </div>
 
-          <!-- RIGHT COLUMN: Executive Value Cockpit & Projections -->
           <div class="calc-dashboard-card">
             <div class="calc-card-header calc-card-header--dashboard">
               <div class="calc-header-left">
@@ -359,7 +326,6 @@
               </div>
             </div>
 
-            <!-- Hero KPI Box -->
             <div class="calc-hero-kpi">
               <div class="hero-kpi-label-row">
                 <span class="res-title" data-i18n="calcPage.resultsTitle">Estimated Annual Net Value Realized</span>
@@ -371,7 +337,6 @@
               </div>
             </div>
 
-            <!-- 3 Core KPI Metric Cards -->
             <div class="calc-kpi-grid">
               <div class="calc-kpi-item">
                 <div class="calc-kpi-top">
@@ -401,19 +366,16 @@
               </div>
             </div>
 
-            <!-- Granular Value Breakdown Panel -->
             <div class="calc-breakdown-box">
               <div class="breakdown-header">
                 <span class="breakdown-title">Value Composition by Operational Vector</span>
                 <span class="breakdown-total mono-metric" id="res-breakdown-total">100% of realized value</span>
               </div>
-              <!-- Segmented Progress Bar -->
               <div class="breakdown-segmented-bar" aria-hidden="true">
                 <div class="bar-segment bar-energy" id="bar-seg-energy" style="width: 55%;" title="Energy &amp; Thermodynamic Efficiency: 55%"></div>
                 <div class="bar-segment bar-maint" id="bar-seg-maint" style="width: 30%;" title="Predictive O&amp;M &amp; Downtime: 30%"></div>
                 <div class="bar-segment bar-carbon" id="bar-seg-carbon" style="width: 15%;" title="Carbon &amp; ESG Compliance: 15%"></div>
               </div>
-              <!-- Breakdown 3-Row List -->
               <div class="breakdown-rows">
                 <div class="breakdown-row">
                   <div class="breakdown-row-left">
@@ -459,7 +421,6 @@
               </div>
             </div>
 
-            <!-- 5-Year Cumulative ROI Projection Chart -->
             <div class="calc-chart-box">
               <div class="chart-header">
                 <div>
@@ -472,7 +433,6 @@
                 </div>
               </div>
 
-              <!-- SVG Projection Chart -->
               <div class="chart-svg-container">
                 <svg class="roi-svg-chart" viewBox="0 0 540 180" xmlns="http://www.w3.org/2000/svg" aria-label="5-year cumulative ROI chart">
                   <defs>
@@ -486,44 +446,36 @@
                     </linearGradient>
                   </defs>
 
-                  <!-- Horizontal Grid Lines -->
                   <line x1="30" y1="30" x2="510" y2="30" stroke="#E7E7EC" stroke-dasharray="3 3"/>
                   <line x1="30" y1="80" x2="510" y2="80" stroke="#E7E7EC" stroke-dasharray="3 3"/>
                   <line x1="30" y1="130" x2="510" y2="130" stroke="#E7E7EC" stroke-width="1.5"/>
 
-                  <!-- Breakeven Marker Line & Badge -->
                   <g class="chart-breakeven-group" id="chart-breakeven-group">
                     <line id="breakeven-line" x1="120" y1="20" x2="120" y2="130" stroke="#10B981" stroke-width="2" stroke-dasharray="4 4"/>
                     <rect id="breakeven-badge-bg" x="75" y="10" width="90" height="20" rx="4" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
                     <text x="120" y="24" text-anchor="middle" font-size="10" font-weight="700" fill="#047857" font-family="'JetBrains Mono', monospace" id="chart-breakeven-text">★ Breakeven M10</text>
                   </g>
 
-                  <!-- 5 Year Bars -->
-                  <!-- Year 1 -->
                   <g class="chart-bar-group" data-year="1">
                     <rect id="bar-y1" x="50" y="105" width="56" height="25" rx="5" fill="url(#roiBarGrad)"/>
                     <text id="bar-txt-y1" x="78" y="98" text-anchor="middle" font-size="10" font-weight="600" font-family="'JetBrains Mono', monospace" fill="var(--univ-purple)">$0.20M</text>
                     <text x="78" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="var(--univ-text-secondary)">Year 1</text>
                   </g>
-                  <!-- Year 2 -->
                   <g class="chart-bar-group" data-year="2">
                     <rect id="bar-y2" x="145" y="80" width="56" height="50" rx="5" fill="url(#roiBarGrad)"/>
                     <text id="bar-txt-y2" x="173" y="73" text-anchor="middle" font-size="10" font-weight="600" font-family="'JetBrains Mono', monospace" fill="var(--univ-purple)">$1.43M</text>
                     <text x="173" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="var(--univ-text-secondary)">Year 2</text>
                   </g>
-                  <!-- Year 3 -->
                   <g class="chart-bar-group" data-year="3">
                     <rect id="bar-y3" x="240" y="58" width="56" height="72" rx="5" fill="url(#roiBarGrad)"/>
                     <text id="bar-txt-y3" x="268" y="51" text-anchor="middle" font-size="10" font-weight="600" font-family="'JetBrains Mono', monospace" fill="var(--univ-purple)">$2.72M</text>
                     <text x="268" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="var(--univ-text-secondary)">Year 3</text>
                   </g>
-                  <!-- Year 4 -->
                   <g class="chart-bar-group" data-year="4">
                     <rect id="bar-y4" x="335" y="40" width="56" height="90" rx="5" fill="url(#roiBarGrad)"/>
                     <text id="bar-txt-y4" x="363" y="33" text-anchor="middle" font-size="10" font-weight="600" font-family="'JetBrains Mono', monospace" fill="var(--univ-purple)">$4.08M</text>
                     <text x="363" y="148" text-anchor="middle" font-size="11" font-weight="600" fill="var(--univ-text-secondary)">Year 4</text>
                   </g>
-                  <!-- Year 5 -->
                   <g class="chart-bar-group" data-year="5">
                     <rect id="bar-y5" x="430" y="22" width="56" height="108" rx="5" fill="url(#roiBarGradActive)"/>
                     <text id="bar-txt-y5" x="458" y="15" text-anchor="middle" font-size="10" font-weight="700" font-family="'JetBrains Mono', monospace" fill="var(--univ-purple-dark)">$5.49M</text>
@@ -533,7 +485,6 @@
               </div>
             </div>
 
-            <!-- Conversion & Export Action Buttons -->
             <div class="calc-action-buttons">
               <button type="button" class="btn btn-primary calc-cta-btn" id="calc-cta-demo" data-i18n="calcPage.cta">
                 <span>Request Your Operational Roadmap</span>
@@ -549,17 +500,11 @@
       </div>
     </section>
 
-    <!-- TOAST NOTIFICATION CONTAINER -->
     <div id="calc-toast" class="calc-toast" role="status" aria-live="polite" hidden>
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
       <span id="calc-toast-msg">Configuration link copied to clipboard!</span>
     </div>
 
-    <!-- ========================================================================
-         SECTION: MATHEMATICAL RIGOR & BENCHMARK CALIBRATION
-         Narrative Purpose: C-suite credibility, methodology transparency,
-         and engineering standards.
-         ======================================================================== -->
     <section class="section calc-methodology-section" id="methodology">
       <div class="container">
         <div class="section-header text-center">
@@ -620,10 +565,6 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         SECTION: EMPIRICAL BENCHMARK PROOF POINTS
-         Narrative Purpose: Real customer proof backing each sector model.
-         ======================================================================== -->
     <section class="section calc-proof-section" id="proof-points">
       <div class="container">
         <div class="section-header text-center">
@@ -639,7 +580,6 @@
         </div>
 
         <div class="calc-proof-grid">
-          <!-- Case 1: Keppel Bay Tower -->
           <div class="calc-proof-card">
             <div class="proof-card-badge">BUILT ENVIRONMENT</div>
             <div class="proof-stat mono-metric">22.3%</div>
@@ -654,7 +594,6 @@
             </div>
           </div>
 
-          <!-- Case 2: Envision Energy -->
           <div class="calc-proof-card">
             <div class="proof-card-badge">RENEWABLE FLEET</div>
             <div class="proof-stat mono-metric">99.4%</div>
@@ -669,7 +608,6 @@
             </div>
           </div>
 
-          <!-- Case 3: Port of Antwerp-Bruges -->
           <div class="calc-proof-card">
             <div class="proof-card-badge">TRANSPORTATION &amp; LOGISTICS</div>
             <div class="proof-stat mono-metric">14.2%</div>
@@ -687,10 +625,6 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         SECTION: EXECUTIVE ASSESSMENT FAQ
-         Narrative Purpose: Overcoming CFO & CSO due diligence hurdles.
-         ======================================================================== -->
     <section class="section calc-faq-section" id="faq">
       <div class="container container--narrow">
         <div class="section-header text-center">
@@ -769,9 +703,6 @@
       </div>
     </section>
 
-    <!-- ========================================================================
-         SECTION: HIGH-INTENT ARCHITECTURE AUDIT CALLOUT
-         ======================================================================== -->
     <section class="section calc-audit-section">
       <div class="container">
         <div class="calc-audit-banner">
@@ -797,9 +728,6 @@
     </section>
   </main>
 
-  <!-- ========================================================================
-       SITE FOOTER
-       ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -878,9 +806,6 @@
     </div>
   </footer>
 
-  <!-- ========================================================================
-       INTERACTIVE DEMO BOOKING MODAL & CSV DATABASE ENGINE
-       ======================================================================== -->
   <div id="demo-modal-backdrop" class="modal-backdrop" hidden>
     <div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
       <button class="modal-close-btn" id="demo-modal-close" aria-label="Close demo dialog">
@@ -890,7 +815,6 @@
         </svg>
       </button>
 
-      <!-- Step 1: Booking Form -->
       <div id="demo-form-view" class="modal-view">
         <div class="modal-header">
           <div class="modal-badge">
@@ -945,7 +869,6 @@
         </form>
       </div>
 
-      <!-- Step 2: Confirmation / Follow-Through View -->
       <div id="demo-success-view" class="modal-view" hidden>
         <div class="success-icon-wrap">
           <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -996,7 +919,6 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="app.js?v=calc-revamp-v1"></script>
 </body>
 </html>

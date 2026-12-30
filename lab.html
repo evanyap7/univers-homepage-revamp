@@ -7,27 +7,21 @@
   <meta name="description" content="Interactive technology playground showcasing procedural Web Audio synthesizer, kinetic canvas particle physics, grid cascade surge testing, and cybernetic cursor interactions.">
   <meta name="robots" content="noindex, nofollow">
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Univers · Interactive Lab &amp; Playground">
   <meta property="og:description" content="Experimental interactive technology laboratory for Univers EnOS operational telemetry.">
   <meta property="og:type" content="website">
 
-  <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="manifest" href="site.webmanifest">
 
-  <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <!-- Stylesheet -->
   <link rel="stylesheet" href="index.css?v=flow-v13">
 </head>
 <body>
-  <!-- Interactive Kinetic Background Canvas -->
   <canvas id="kinetic-canvas" class="kinetic-canvas" aria-hidden="true"></canvas>
 
-  <!-- Interactive Cybernetic Cursor Elements -->
   <div id="cyber-cursor" class="cyber-cursor" aria-hidden="true">
     <div class="cyber-cursor-ring"></div>
     <div class="cyber-cursor-dot"></div>
@@ -39,7 +33,6 @@
     </div>
   </div>
 
-  <!-- NAVIGATION BAR -->
   <header class="site-header">
     <div class="container nav-container">
       <a href="index.html" class="brand-logo" aria-label="Univers Homepage">
@@ -141,7 +134,6 @@
         <div class="card-glass" style="padding: clamp(24px, 4vw, 40px); border-radius: var(--radius-lg); background: rgba(255, 255, 255, 0.85); box-shadow: var(--shadow-lg);">
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 28px;">
             
-            <!-- Experiment 1: Grid Stress Test -->
             <div style="padding: 24px; border-radius: var(--radius-md); background: #FFFFFF; border: 1px solid var(--univ-border-subtle); display: flex; flex-direction: column; justify-content: space-between;">
               <div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -161,7 +153,6 @@
               </button>
             </div>
 
-            <!-- Experiment 2: Web Audio Synthesizer -->
             <div style="padding: 24px; border-radius: var(--radius-md); background: #FFFFFF; border: 1px solid var(--univ-border-subtle); display: flex; flex-direction: column; justify-content: space-between;">
               <div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -187,7 +178,6 @@
               </button>
             </div>
 
-            <!-- Experiment 3: Radar Scan -->
             <div style="padding: 24px; border-radius: var(--radius-md); background: #FFFFFF; border: 1px solid var(--univ-border-subtle); display: flex; flex-direction: column; justify-content: space-between;">
               <div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -209,7 +199,6 @@
               </button>
             </div>
 
-            <!-- Experiment 4: Logic Core -->
             <div style="padding: 24px; border-radius: var(--radius-md); background: #FFFFFF; border: 1px solid var(--univ-border-subtle); display: flex; flex-direction: column; justify-content: space-between;">
               <div>
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
@@ -244,7 +233,6 @@
             </div>
           </div>
 
-          <!-- Physics & Cursor Settings Row -->
           <div style="margin-top: 36px; padding-top: 28px; border-top: 1px solid var(--univ-border-subtle); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
             <div>
               <div style="font-family: var(--font-mono); font-size: 0.8rem; font-weight: 600; margin-bottom: 12px; color: var(--univ-purple-dark);" data-i18n="labPage.bgPhysicsLabel">
@@ -275,7 +263,6 @@
     </section>
   </main>
 
-  <!-- Floating HUD Widget (Present on Lab page) -->
   <aside class="cyber-hud" id="cyber-hud" aria-label="Interactive Experience Controls">
     <button class="cyber-hud-trigger" id="cyber-hud-toggle" aria-expanded="false" aria-controls="cyber-hud-panel" title="Open Interactive Controls">
       <span class="hud-pulse-ring"></span>
@@ -316,7 +303,6 @@
     </div>
   </aside>
 
-  <!-- SITE FOOTER -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -377,7 +363,6 @@
     </div>
   </footer>
 
-  <!-- Demo Booking Modal -->
   <div id="demo-modal-backdrop" class="modal-backdrop" hidden>
     <div id="demo-modal" class="demo-modal" role="dialog" aria-modal="true" aria-labelledby="demo-modal-title">
       <button class="modal-close-btn" id="demo-modal-close" aria-label="Close demo dialog">
@@ -387,7 +372,6 @@
         </svg>
       </button>
 
-      <!-- Step 1: Booking Form -->
       <div id="demo-form-view" class="modal-view">
         <div class="modal-header">
           <div class="modal-badge">
@@ -442,7 +426,6 @@
         </form>
       </div>
 
-      <!-- Step 2: Confirmation / Follow-Through View -->
       <div id="demo-success-view" class="modal-view" hidden>
         <div class="success-icon-wrap">
           <svg class="success-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -493,7 +476,6 @@
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="app.js?v=flow-v13"></script>
 </body>
 </html>
