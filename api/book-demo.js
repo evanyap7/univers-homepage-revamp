@@ -42,7 +42,6 @@ function toCsvString(records) {
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 export default async function handler(req, res) {
-  // Enable CORS
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
@@ -51,7 +50,6 @@ export default async function handler(req, res) {
     return res.status(200).end();
   }
 
-  // GET: export CSV or JSON
   if (req.method === 'GET') {
     if (req.query && req.query.format === 'csv') {
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -65,7 +63,6 @@ export default async function handler(req, res) {
     });
   }
 
-  // POST: create booking
   if (req.method === 'POST') {
     try {
       let body = req.body;

@@ -44,14 +44,11 @@ if (document.readyState === 'loading') {
 }
 
 
-/* ==========================================================================
-   0. INTERNATIONALIZATION (i18n)
-   Client-side text swap driven by data-i18n attributes. Translation JSON
+/* Client-side text swap driven by data-i18n attributes. Translation JSON
    lives in i18n/<lang>.json, one shared file per language covering every
    page (nav/footer keys are reused site-wide; page keys are namespaced,
    e.g. "home.hero.headline"). Selection persists to localStorage so it
-   carries across page navigation on this static multi-page site.
-   ========================================================================== */
+   carries across page navigation on this static multi-page site. */
 const I18N_LANGS = ['en', 'zh', 'ja', 'de', 'nl', 'fr', 'no'];
 const I18N_STORAGE_KEY = 'univers-lang';
 const i18nCache = {};
@@ -173,15 +170,11 @@ function initLangSwitcher() {
 }
 
 
-/* ==========================================================================
-   HERO ENTRANCE
-   A single staggered fade/rise on load for the above-the-fold hero
-   elements — the cinematic "curtain up" moment. Skips entirely for
-   prefers-reduced-motion; elements are never hidden if JS fails to load.
-   ========================================================================== */
+/* A single staggered fade/rise on load for the above-the-fold hero
+   elements. Skips entirely for prefers-reduced-motion; elements are never
+   hidden if JS fails to load. */
 function initHeroEntrance() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  // Trigger fluid Kage-style masked line rise on hero elements
   requestAnimationFrame(() => {
     document.querySelectorAll('.hero-section .mask-line, .hero-section [data-rv]').forEach((el) => {
       el.classList.add('rv-in', 'revealed');
@@ -189,12 +182,9 @@ function initHeroEntrance() {
   });
 }
 
-/* ==========================================================================
-   MOBILE NAV: OFFCANVAS DRAWER
-   Accessible hamburger toggle: focus handling, Escape-to-close,
+/* Accessible hamburger toggle: focus handling, Escape-to-close,
    backdrop click, and auto-close when a link is chosen or the
-   viewport grows back past the mobile breakpoint.
-   ========================================================================== */
+   viewport grows back past the mobile breakpoint. */
 function initMobileNav() {
   const toggleBtn = document.getElementById('mobile-nav-toggle');
   const drawer = document.getElementById('mobile-nav-drawer');
@@ -287,11 +277,8 @@ function prepareWordReveal(scope) {
   });
 }
 
-/* ==========================================================================
-   SCROLL REVEAL
-   Lightweight IntersectionObserver fade/slide-up on section entry.
-   Skips entirely for prefers-reduced-motion.
-   ========================================================================== */
+/* Lightweight IntersectionObserver fade/slide-up on section entry.
+   Skips entirely for prefers-reduced-motion. */
 function initScrollReveal() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     document.querySelectorAll('[data-rv], .word-reveal, .mask-line').forEach((el) => {
@@ -330,10 +317,6 @@ function initScrollReveal() {
   targets.forEach((el) => observer.observe(el));
 }
 
-/* ==========================================================================
-   2. LIVE TELEMETRY SIMULATOR
-   Provides visceral evidence of sub-second real-time machine execution.
-   ========================================================================== */
 function initLiveTelemetry() {
   const gwEl = document.getElementById('telemetry-gw');
   const endpointsEl = document.getElementById('telemetry-endpoints');
@@ -355,9 +338,7 @@ function initLiveTelemetry() {
 
   let eventIdx = 0;
 
-  // Pulse telemetry every 3.5 seconds
   setInterval(() => {
-    // Subtle numerical micro-variations
     if (gwEl) {
       const deltaGW = (Math.random() * 0.2 - 0.1).toFixed(1);
       baseGW = parseFloat((baseGW + parseFloat(deltaGW)).toFixed(1));
@@ -379,7 +360,6 @@ function initLiveTelemetry() {
       latencyEl.textContent = lat;
     }
 
-    // Add new event to live console log stream
     if (streamEl) {
       const evt = eventPool[eventIdx % eventPool.length];
       eventIdx++;
@@ -403,10 +383,6 @@ function initLiveTelemetry() {
   }, 3800);
 }
 
-/* ==========================================================================
-   3. ENOS PLATFORM INTERACTIVE 3-STAGE SIMULATOR
-   Edge -> Cloud -> Earth
-   ========================================================================== */
 function initEngineSimulator() {
   const tabs = document.querySelectorAll('.engine-step-tab');
   const stageTitle = document.getElementById('engine-stage-title');
@@ -466,7 +442,6 @@ function initEngineSimulator() {
     });
   });
 
-  // Manual Trigger Simulation
   if (triggerBtn) {
     triggerBtn.addEventListener('click', () => {
       triggerBtn.textContent = 'Logging...';
@@ -496,9 +471,6 @@ function initEngineSimulator() {
   }
 }
 
-/* ==========================================================================
-   4. SECTOR EXPLORER (4 CRITICAL INFRASTRUCTURE DOMAINS)
-   ========================================================================== */
 function initSectorExplorer() {
   const pills = document.querySelectorAll('.sector-pill');
   const titleEl = document.getElementById('sec-title');
@@ -673,10 +645,7 @@ function initSectorExplorer() {
   }
 }
 
-/* ==========================================================================
-   4a2. COMPARE LIST ACCORDION (Fragmentation Trap / Unity Through Connection)
-   Collapsed-by-default so the Overview doesn't dump all four points at once.
-   ========================================================================== */
+/* Collapsed-by-default so the Overview doesn't dump all four points at once. */
 function initCompareAccordion() {
   const items = document.querySelectorAll('.compare-accordion-item');
   if (!items.length) return;
@@ -692,9 +661,6 @@ function initCompareAccordion() {
   });
 }
 
-/* ==========================================================================
-   4b. KEY CLIENTS INTERACTIVE TAB PANEL
-   ========================================================================== */
 function initKeyClientsInteractive() {
   const tabs = document.querySelectorAll('.kc-tab');
   const badgeEl = document.getElementById('kc-badge');
@@ -800,7 +766,6 @@ function initKeyClientsInteractive() {
     const data = clients[key];
     if (!data) return;
 
-    // Animate out panel
     const panel = document.getElementById('kc-panel');
     if (panel) {
       panel.style.opacity = '0';
@@ -833,7 +798,6 @@ function initKeyClientsInteractive() {
     });
   });
 
-  // Auto-cycle through clients every 5s
   let autoIdx = 0;
   const tabKeys = Array.from(tabs).map(t => t.dataset.client);
 
@@ -849,19 +813,15 @@ function initKeyClientsInteractive() {
     }
   }, 5000);
 
-  // Stop auto-cycle when user clicks
   tabs.forEach(tab => {
     tab.addEventListener('click', () => clearInterval(autoCycle), { once: true });
   });
 }
 
-/* ==========================================================================
-   4c. PARTNER MARQUEE HOVER TOOLTIP
-   The scrolling track sits inside an overflow:hidden wrapper (needed to
+/* The scrolling track sits inside an overflow:hidden wrapper (needed to
    mask the infinite-loop edges), so a per-logo tooltip can't be a child of
    that wrapper without being clipped. Instead we position one shared
-   tooltip node against the un-clipped .partners-marquee-wrap ancestor.
-   ========================================================================== */
+   tooltip node against the un-clipped .partners-marquee-wrap ancestor. */
 function initPartnerMarqueeTooltip() {
   const wrap = document.querySelector('.partners-marquee-wrap');
   if (!wrap) return;
@@ -894,14 +854,11 @@ function initPartnerMarqueeTooltip() {
   });
 }
 
-/* ==========================================================================
-   NUMBER TWEEN: smooth, tear-proof live-value animation
-   Interpolates a displayed number toward a target over `duration`, writing
+/* Interpolates a displayed number toward a target over `duration`, writing
    plain textContent every frame, no DOM rebuild ever. Calling it again
    mid-flight (e.g. while a slider is being dragged) just retargets the
    already-running loop from wherever it currently is, so rapid repeated
-   calls glide smoothly instead of restarting or tearing.
-   ========================================================================== */
+   calls glide smoothly instead of restarting or tearing. */
 const numberTweenState = new WeakMap();
 
 function easeOutCubic(t) {
@@ -943,9 +900,6 @@ function animateNumberTo(el, targetValue, formatFn, duration = 450) {
   requestAnimationFrame(tick);
 }
 
-/* ==========================================================================
-   5. PORTFOLIO VALUE REALIZATION CALCULATOR
-   ========================================================================== */
 function initValueCalculator() {
   const sectorSelect = document.getElementById('calc-sector');
   const sectorPills = document.querySelectorAll('.calc-sector-pill');
@@ -969,7 +923,6 @@ function initValueCalculator() {
   const resDowntime = document.getElementById('res-downtime');
   const resYieldBadge = document.getElementById('res-yield-badge');
 
-  // Breakdown elements
   const barSegEnergy = document.getElementById('bar-seg-energy');
   const barSegMaint = document.getElementById('bar-seg-maint');
   const barSegCarbon = document.getElementById('bar-seg-carbon');
@@ -980,13 +933,11 @@ function initValueCalculator() {
   const resCarbonSavings = document.getElementById('res-carbon-savings');
   const resCarbonPct = document.getElementById('res-carbon-pct');
 
-  // 5-Year Chart elements
   const chart5yrTotal = document.getElementById('chart-5yr-total');
   const chartBreakevenText = document.getElementById('chart-breakeven-text');
   const breakevenLine = document.getElementById('breakeven-line');
   const breakevenBadgeBg = document.getElementById('breakeven-badge-bg');
 
-  // Action buttons
   const btnShare = document.getElementById('btn-share-calc');
   const btnReset = document.getElementById('btn-reset-calc');
   const btnExport = document.getElementById('btn-export-calc');
@@ -994,7 +945,6 @@ function initValueCalculator() {
 
   let currentScenario = 'standard';
 
-  // Sector metadata dictionary
   const SECTOR_DATA = {
     energy: {
       name: 'Renewable Energy & Utilities',
@@ -1054,7 +1004,6 @@ function initValueCalculator() {
     }
   };
 
-  // Helper to activate sector pill
   function setSector(sectorKey, skipPresetReset = false) {
     if (!SECTOR_DATA[sectorKey]) sectorKey = 'buildings';
     if (sectorSelect) sectorSelect.value = sectorKey;
@@ -1082,7 +1031,6 @@ function initValueCalculator() {
     });
   });
 
-  // Enterprise Presets
   presetChips.forEach(chip => {
     chip.addEventListener('click', () => {
       const presetSec = chip.getAttribute('data-preset');
@@ -1107,7 +1055,6 @@ function initValueCalculator() {
     });
   });
 
-  // Quick spend chips
   spendChips.forEach(chip => {
     chip.addEventListener('click', () => {
       const spendVal = parseInt(chip.getAttribute('data-spend'), 10);
@@ -1120,7 +1067,6 @@ function initValueCalculator() {
     });
   });
 
-  // Scenario toggle
   scenarioBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       scenarioBtns.forEach(b => {
@@ -1145,22 +1091,18 @@ function initValueCalculator() {
     const scaleVal = parseInt(scaleSlider.value, 10);
     const spendVal = parseInt(spendSlider.value, 10); // Millions USD
 
-    // Update scale labels
     if (scaleDisplay) scaleDisplay.textContent = data.getScaleText(scaleVal);
     if (scaleMinLabel) scaleMinLabel.textContent = data.minLabel;
     if (scaleMidLabel) scaleMidLabel.textContent = data.midLabel;
     if (scaleMaxLabel) scaleMaxLabel.textContent = data.maxLabel;
 
-    // Update spend label
     if (spendDisplay) spendDisplay.textContent = `$${spendVal.toLocaleString('en-US')},000,000 / yr`;
 
-    // Sync spend chips active state
     spendChips.forEach(chip => {
       const chipVal = parseInt(chip.getAttribute('data-spend'), 10);
       chip.classList.toggle('active', chipVal === spendVal);
     });
 
-    // Multipliers & Scenario
     let scenarioMultiplier = currentScenario === 'advanced' ? 1.25 : 1.0;
     let baseRate = data.savingsRate;
     let effectiveRate = baseRate * scenarioMultiplier;
@@ -1171,24 +1113,20 @@ function initValueCalculator() {
     const carbonEquiv = Math.round(carbonTons / 4.6);
     const downtimeHours = (spendVal * data.downtimeMult * scenarioMultiplier).toFixed(1);
 
-    // Yield Badge
     if (resYieldBadge) {
       const pctStr = (effectiveRate * 100).toFixed(1);
       resYieldBadge.textContent = `${pctStr}% Portfolio Yield${currentScenario === 'advanced' ? ' (Physical AI)' : ''}`;
     }
 
-    // Hero Savings
     if (resSavings) {
       animateNumberTo(resSavings, netSavings, (v) => `$${Math.round(v).toLocaleString('en-US')}`);
       resSavings.dataset.tallyTarget = `$${netSavings.toLocaleString('en-US')}`;
     }
 
-    // Subtext
     if (resSubtext) {
       resSubtext.textContent = `Illustrative estimate, modeled at a ${(effectiveRate * 100).toFixed(1)}% optimization rate from Univers' published sector benchmarks`;
     }
 
-    // Core KPIs
     if (resPayback) {
       animateNumberTo(resPayback, paybackMonths, (v) => `< ${Math.round(v)} Months`);
     }
@@ -1203,7 +1141,6 @@ function initValueCalculator() {
       resDowntime.textContent = `≈ ${downtimeHours} Hours/yr`;
     }
 
-    // Granular Breakdown
     const energySavings = Math.round(netSavings * data.energyPct);
     const maintSavings = Math.round(netSavings * data.maintPct);
     const carbonSavings = Math.round(netSavings * data.carbonPct);
@@ -1219,7 +1156,6 @@ function initValueCalculator() {
     if (barSegMaint) barSegMaint.style.width = `${Math.round(data.maintPct * 100)}%`;
     if (barSegCarbon) barSegCarbon.style.width = `${Math.round(data.carbonPct * 100)}%`;
 
-    // 5-Year Cumulative ROI Projections
     const deploymentCost = Math.round(netSavings * (paybackMonths / 12));
     const y1 = Math.max(0, Math.round(netSavings - deploymentCost));
     const y2 = Math.round(y1 + netSavings * 1.05);
@@ -1235,7 +1171,6 @@ function initValueCalculator() {
       chartBreakevenText.textContent = `★ Breakeven M${paybackMonths}`;
     }
 
-    // Update SVG Bars and labels
     const years = [y1, y2, y3, y4, y5];
     const maxVal = Math.max(y5, 1);
     const chartBaseY = 130;
@@ -1269,11 +1204,9 @@ function initValueCalculator() {
     }
   }
 
-  // Event Listeners for inputs
   if (scaleSlider) scaleSlider.addEventListener('input', updateCalculator);
   if (spendSlider) spendSlider.addEventListener('input', updateCalculator);
 
-  // Share Configuration button
   if (btnShare) {
     btnShare.addEventListener('click', () => {
       const sector = sectorSelect ? sectorSelect.value : 'buildings';
@@ -1306,7 +1239,6 @@ function initValueCalculator() {
     });
   }
 
-  // Reset defaults button
   if (btnReset) {
     btnReset.addEventListener('click', () => {
       if (scaleSlider) scaleSlider.value = 5;
@@ -1324,7 +1256,6 @@ function initValueCalculator() {
     });
   }
 
-  // Export Executive PDF / Print
   if (btnExport) {
     btnExport.addEventListener('click', () => {
       window.print();
@@ -1364,16 +1295,11 @@ function initValueCalculator() {
   }
 }
 
-/* ==========================================================================
-   INTERACTIVE ENGINE: KINETIC BACKGROUND (WebGL / Three.js) & PHYSICS SIM
-   Operational data mesh, floating OT telemetry nodes, mouse force-field,
-   and drag-activated electric tethering. All physics below is unchanged
-   from the original 2D canvas version; only the renderer is WebGL, for
-   real per-node depth, glow, and camera parallax. Three.js loads lazily
-   via a dynamic import from a CDN (no bundler, no node_modules) and the
-   whole scene degrades to "no background" if that import fails, rather
-   than throwing.
-   ========================================================================== */
+/* Operational data mesh, floating OT telemetry nodes, mouse force-field,
+   and drag-activated electric tethering. WebGL gives real per-node depth,
+   glow, and camera parallax. Three.js loads lazily via a dynamic import
+   from a CDN (no bundler, no node_modules) and the whole scene degrades to
+   "no background" if that import fails, rather than throwing. */
 function initKineticCanvas() {
   const canvas = document.getElementById('kinetic-canvas');
   if (!canvas) return;
@@ -1475,7 +1401,6 @@ function initKineticCanvas() {
       });
     }
 
-    // ---- Ambient node field (the "mesh" of physical/OT nodes) ----
     const MAX_PARTICLES = 60;
     const particleGeo = new THREE.BufferGeometry();
     const particlePos = new Float32Array(MAX_PARTICLES * 3);
@@ -1489,7 +1414,7 @@ function initKineticCanvas() {
     const particlePoints = new THREE.Points(particleGeo, makePointMaterial());
     scene.add(particlePoints);
 
-    // ---- Mesh/matrix connection lines (rebuilt every frame, drawRange trims it) ----
+    // Rebuilt every frame; drawRange trims it.
     const MAX_LINE_VERTS = MAX_PARTICLES * MAX_PARTICLES * 4;
     const lineGeo = new THREE.BufferGeometry();
     const linePos = new Float32Array(MAX_LINE_VERTS * 3);
@@ -1502,7 +1427,6 @@ function initKineticCanvas() {
     const meshLines = new THREE.LineSegments(lineGeo, makeLineMaterial());
     scene.add(meshLines);
 
-    // ---- Harmonic energy ribbons (3 flowing sine waves) ----
     const RIBBON_COUNT = 3;
     const RIBBON_SEGMENTS = 90;
     const ribbonGeo = new THREE.BufferGeometry();
@@ -1515,7 +1439,6 @@ function initKineticCanvas() {
     const ribbonLines = new THREE.LineSegments(ribbonGeo, makeLineMaterial());
     scene.add(ribbonLines);
 
-    // ---- Cursor tether arcs (drawn while dragging) ----
     const MAX_TETHERS = 4;
     const TETHER_SEGMENTS = 14;
     const tetherGeo = new THREE.BufferGeometry();
@@ -1529,7 +1452,6 @@ function initKineticCanvas() {
     const tetherLines = new THREE.LineSegments(tetherGeo, makeLineMaterial());
     scene.add(tetherLines);
 
-    // ---- Drag trail ribbon ----
     const MAX_TRAIL = 26;
     const trailGeo = new THREE.BufferGeometry();
     const trailPos = new Float32Array(MAX_TRAIL * 3);
@@ -1542,7 +1464,7 @@ function initKineticCanvas() {
     const trailLine = new THREE.Line(trailGeo, makeLineMaterial());
     scene.add(trailLine);
 
-    // ---- Drag sparks (their own point cloud, independent of ambient nodes) ----
+    // Their own point cloud, independent of ambient nodes.
     const MAX_SPARKS = 140;
     const sparkGeo = new THREE.BufferGeometry();
     const sparkPos = new Float32Array(MAX_SPARKS * 3);
@@ -1556,7 +1478,7 @@ function initKineticCanvas() {
     const sparkPoints = new THREE.Points(sparkGeo, makePointMaterial());
     scene.add(sparkPoints);
 
-    // ---- Radar pings: short-lived ring outlines, pooled ----
+    // Short-lived ring outlines, pooled.
     const radarPool = [];
     function acquireRadarMesh() {
       const geo = new THREE.RingGeometry(0.97, 1, 64);
@@ -1643,9 +1565,7 @@ function initKineticCanvas() {
       initParticles();
     }
 
-    // Same sparse pool sizing/coloring as before, plus a static depth (z)
-    // per particle. That is the one new field the WebGL port adds; every
-    // other property and every physics rule below is unchanged.
+    // Each particle has a static depth (z).
     function initParticles() {
       particles.length = 0;
       const count = Math.min(Math.floor(Math.min(width, 1600) / 42), MAX_PARTICLES);
@@ -1831,7 +1751,6 @@ function initKineticCanvas() {
       camera.position.z = cameraBase.z;
       camera.lookAt(camera.position.x * 0.3, camera.position.y * 0.3, 0);
 
-      // ---- Harmonic energy ribbons ----
       const ribbonTime = now * 0.0005;
       let ribbonVertIdx = 0;
       for (let r = 0; r < RIBBON_COUNT; r++) {
@@ -1865,7 +1784,7 @@ function initKineticCanvas() {
       ribbonGeo.attributes.aColor.needsUpdate = true;
       ribbonGeo.attributes.aAlpha.needsUpdate = true;
 
-      // ---- Floating glyphs (lab page only), DOM-positioned ----
+      // Lab page only, DOM-positioned.
       if (isLabPage) {
         for (let g = 0; g < floatingGlyphs.length; g++) {
           const gl = floatingGlyphs[g];
@@ -1885,7 +1804,6 @@ function initKineticCanvas() {
         }
       }
 
-      // ---- Ambient particle physics (unchanged from the 2D version) ----
       const isStage2 = currentScrollProgress >= 0.16 && currentScrollProgress < 0.36;
       const isStage3 = currentScrollProgress >= 0.36 && currentScrollProgress < 0.56;
       const isStage5 = currentScrollProgress >= 0.78;
@@ -1953,7 +1871,6 @@ function initKineticCanvas() {
       particleGeo.attributes.aAlpha.needsUpdate = true;
       particleGeo.attributes.aSize.needsUpdate = true;
 
-      // ---- Connecting mesh/matrix lines ----
       let lineVertIdx = 0;
       if (mode === 'mesh' || mode === 'matrix') {
         let maxDist = 115;
@@ -1999,7 +1916,6 @@ function initKineticCanvas() {
       lineGeo.attributes.aColor.needsUpdate = true;
       lineGeo.attributes.aAlpha.needsUpdate = true;
 
-      // ---- Mouse tether arcs while dragging ----
       let tetherVertIdx = 0;
       if (isDragging && mouseX > 0) {
         let connectedCount = 0;
@@ -2031,7 +1947,6 @@ function initKineticCanvas() {
       tetherGeo.attributes.aColor.needsUpdate = true;
       tetherGeo.attributes.aAlpha.needsUpdate = true;
 
-      // ---- Drag trail ribbon ----
       let trailVertIdx = 0;
       if (dragTrail.length > 1) {
         for (let t = 0; t < dragTrail.length; t++) {
@@ -2046,7 +1961,6 @@ function initKineticCanvas() {
       trailGeo.attributes.aColor.needsUpdate = true;
       trailGeo.attributes.aAlpha.needsUpdate = true;
 
-      // ---- Drag sparks ----
       for (let s = dragSparks.length - 1; s >= 0; s--) {
         const sp = dragSparks[s];
         sp.x += sp.vx;
@@ -2070,7 +1984,6 @@ function initKineticCanvas() {
       sparkGeo.attributes.aAlpha.needsUpdate = true;
       sparkGeo.attributes.aSize.needsUpdate = true;
 
-      // ---- Radar pings ----
       for (let r = radarRings.length - 1; r >= 0; r--) {
         const ring = radarRings[r];
         ring.radius += ring.speed;
@@ -2106,11 +2019,8 @@ function initKineticCanvas() {
   }
 }
 
-/* ==========================================================================
-   INTERACTIVE CYBERNETIC CURSOR SYSTEM & DRAG ANIMATIONS
-   Center dot + smooth lerp outer ring + magnetic target brackets
-   and drag state morphing.
-   ========================================================================== */
+/* Center dot + smooth lerp outer ring + magnetic target brackets
+   and drag state morphing. */
 function initCyberCursor() {
   const cursorEl = document.getElementById('cyber-cursor');
   if (!cursorEl) return;
@@ -2158,9 +2068,7 @@ function initCyberCursor() {
     cursorEl.classList.remove('is-dragging');
   });
 
-  // Smooth lerp animation loop for the outer cursor ring
   function renderCursor() {
-    // Lerp outer ring toward mouse coordinate
     cursorX += (mouseX - cursorX) * 0.22;
     cursorY += (mouseY - cursorY) * 0.22;
 
@@ -2169,7 +2077,6 @@ function initCyberCursor() {
   }
   requestAnimationFrame(renderCursor);
 
-  // Hover detection for interactive targets
   const interactiveSelector = `
     a, button, input, select, textarea,
     [role="tab"], [role="button"],
@@ -2191,7 +2098,6 @@ function initCyberCursor() {
     }
   });
 
-  // Click spark burst on elements
   document.addEventListener('click', (e) => {
     spawnClickSparks(e.clientX, e.clientY);
   });
@@ -2228,10 +2134,6 @@ function initCyberCursor() {
   }
 }
 
-/* ==========================================================================
-   INTERACTIVE 3D PERSPECTIVE TILT & SPECULAR FLASHLIGHT
-   Gives cards tactile physical depth responding to cursor coordinates.
-   ========================================================================== */
 function init3DTiltCards() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
@@ -2258,7 +2160,6 @@ function init3DTiltCards() {
       const x = e.clientX - rect.left;
       const y = e.clientY - rect.top;
 
-      // Set CSS variables for spotlight flashlight
       card.style.setProperty('--mouse-x', `${x}px`);
       card.style.setProperty('--mouse-y', `${y}px`);
 
@@ -2277,11 +2178,6 @@ function init3DTiltCards() {
   });
 }
 
-/* ==========================================================================
-   INTERACTIVE CYBER HUD ENGINE & SOUND SYNTHESIZER
-   Web Audio API procedural sound effects, stress test simulation,
-   particle mode switcher, and radar controls.
-   ========================================================================== */
 function initCyberHUD() {
   const hudToggle = document.getElementById('cyber-hud-toggle');
   const hudPanel = document.getElementById('cyber-hud-panel');
@@ -2306,7 +2202,6 @@ function initCyberHUD() {
   const bgModeBtns = document.querySelectorAll('[data-bg-mode]');
   const cursorModeBtns = document.querySelectorAll('[data-cursor-mode]');
 
-  // 1. HUD Toggle open/close
   if (hudToggle && hudPanel) {
     hudToggle.addEventListener('click', () => {
       const isExpanded = hudToggle.getAttribute('aria-expanded') === 'true';
@@ -2322,7 +2217,6 @@ function initCyberHUD() {
     });
   }
 
-  // 2. Web Audio API Procedural Sound Synthesizer
   let audioCtx = null;
 
   function initAudioContext() {
@@ -2433,7 +2327,6 @@ function initCyberHUD() {
 
   window.UniversInteractive.playSound = playProceduralSound;
 
-  // Sound Toggle Listener
   if (soundToggle) {
     soundToggle.addEventListener('click', () => {
       initAudioContext();
@@ -2457,7 +2350,6 @@ function initCyberHUD() {
     });
   }
 
-  // 3. Grid Surge / Stress Test Simulator
   if (surgeBtn) {
     surgeBtn.addEventListener('click', () => {
       initAudioContext();
@@ -2474,7 +2366,6 @@ function initCyberHUD() {
 
       playProceduralSound('surge');
 
-      // Spike hero telemetry metrics
       const gwEl = document.getElementById('telemetry-gw');
       const latencyEl = document.getElementById('telemetry-latency');
       const actionsEl = document.getElementById('telemetry-actions');
@@ -2535,7 +2426,6 @@ function initCyberHUD() {
     });
   }
 
-  // 4. Background Particle Modes
   bgModeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       bgModeBtns.forEach((b) => b.classList.remove('active'));
@@ -2548,7 +2438,6 @@ function initCyberHUD() {
     });
   });
 
-  // 5. Cursor Drag FX Modes
   cursorModeBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       cursorModeBtns.forEach((b) => b.classList.remove('active'));
@@ -2561,7 +2450,6 @@ function initCyberHUD() {
     });
   });
 
-  // 6. Radar Scan Button
   if (radarScanBtn) {
     radarScanBtn.addEventListener('click', () => {
       initAudioContext();
@@ -2593,11 +2481,8 @@ function initCyberHUD() {
   }
 }
 
-/* ==========================================================================
-   INTERACTIVE TALLY & SCROLLING DIGIT ODOMETER SYSTEM
-   Mechanical slot-machine / rolling counter physics for statistics,
-   telemetry, KPIs, and calculator results.
-   ========================================================================== */
+/* Mechanical slot-machine / rolling counter physics for statistics,
+   telemetry, KPIs, and calculator results. */
 function initNumberTallies() {
   function createOdometer(el, text) {
     if (!el) return null;
@@ -2638,7 +2523,6 @@ function initNumberTallies() {
           }
         }
 
-        // Start position at top (0%)
         ribbon.style.transform = 'translateY(0%)';
         ribbon.dataset.target = digit;
         ribbon.dataset.colIdx = digitIdx;
@@ -2661,7 +2545,6 @@ function initNumberTallies() {
       if (isRolling) return;
       isRolling = true;
 
-      // Reset to 0% initially
       ribbons.forEach((ribbon) => {
         ribbon.style.transition = 'none';
         ribbon.style.transform = 'translateY(0%)';
@@ -2692,7 +2575,6 @@ function initNumberTallies() {
       }
     }
 
-    // Interactive re-roll triggers
     el.addEventListener('mouseenter', () => roll(850));
     el.addEventListener('click', (e) => {
       e.stopPropagation();
@@ -2732,7 +2614,6 @@ function initNumberTallies() {
   ];
 
   const statEls = Array.from(document.querySelectorAll(targetSelectors.join(', ')));
-  // Filter unique elements
   const uniqueEls = [...new Set(statEls)];
   const odometers = [];
 
@@ -2741,7 +2622,6 @@ function initNumberTallies() {
     if (odo) odometers.push({ el, odo });
   });
 
-  // Helper to check if element is already in viewport
   function isElementInViewport(el) {
     const rect = el.getBoundingClientRect();
     return (
@@ -2750,7 +2630,6 @@ function initNumberTallies() {
     );
   }
 
-  // Trigger roll for elements already visible on load
   setTimeout(() => {
     odometers.forEach(({ el, odo }, i) => {
       if (isElementInViewport(el)) {
@@ -2759,7 +2638,6 @@ function initNumberTallies() {
     });
   }, 250);
 
-  // IntersectionObserver: trigger scrolling tally when scrolled into view
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -2779,15 +2657,9 @@ function initNumberTallies() {
   }
 }
 
-/* ==========================================================================
-   INTERACTIVE DEMO BOOKING FLOW & CSV DATABASE ENGINE
-   Handles modal states, strict email validation, confirmation follow-through,
-   and persistent CSV database management.
-   ========================================================================== */
 function initDemoBookingFlow() {
   const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-  // Modals
   const demoBackdrop = document.getElementById('demo-modal-backdrop');
   const demoModal = document.getElementById('demo-modal');
   const demoCloseBtn = document.getElementById('demo-modal-close');
@@ -2796,7 +2668,6 @@ function initDemoBookingFlow() {
   const leadsModal = document.getElementById('leads-db-modal');
   const leadsCloseBtn = document.getElementById('leads-modal-close');
 
-  // Form elements
   const formView = document.getElementById('demo-form-view');
   const successView = document.getElementById('demo-success-view');
   const form = document.getElementById('demo-booking-form');
@@ -2812,7 +2683,6 @@ function initDemoBookingFlow() {
   const orgError = document.getElementById('demo-org-error');
   const inquiryError = document.getElementById('demo-inquiry-error');
 
-  // Success view elements
   const receiptId = document.getElementById('receipt-id');
   const receiptContact = document.getElementById('receipt-name-email');
   const receiptOrg = document.getElementById('receipt-org');
@@ -2821,7 +2691,6 @@ function initDemoBookingFlow() {
   const btnDownloadRecord = document.getElementById('btn-download-record-csv');
   const btnViewLeads = document.getElementById('btn-view-leads-db');
 
-  // Database elements
   const leadsCountText = document.getElementById('leads-total-count');
   const hudLeadsCount = document.getElementById('hud-leads-count');
   const leadsTableBody = document.getElementById('leads-table-body');
@@ -2829,13 +2698,11 @@ function initDemoBookingFlow() {
   const btnAddSample = document.getElementById('btn-add-sample-lead');
   const hudOpenLeadsBtn = document.getElementById('hud-open-leads-db');
 
-  // Triggers
   const triggerNav = document.getElementById('nav-cta-demo');
   const triggerMobile = document.getElementById('mobile-cta-demo');
   const triggerCalc = document.getElementById('calc-cta-demo');
   const triggerFinal = document.getElementById('final-cta-demo');
 
-  // --- CSV DATABASE STORAGE ---
   const STORAGE_KEY = 'univers_demo_leads_db_v1';
   const DEFAULT_LEADS = [
     {
@@ -2940,14 +2807,12 @@ function initDemoBookingFlow() {
     });
   }
 
-  // --- MODAL CONTROLS ---
   let lastActiveLead = null;
 
   function openDemoModal(initialInquiry = '') {
     if (demoBackdrop) {
       demoBackdrop.hidden = false;
       document.body.style.overflow = 'hidden';
-      // Reset views
       if (formView) formView.hidden = false;
       if (successView) successView.hidden = true;
       clearErrors();
@@ -2989,7 +2854,6 @@ function initDemoBookingFlow() {
     }
   }
 
-  // Bind close buttons and backdrop clicks
   if (demoCloseBtn) demoCloseBtn.addEventListener('click', closeDemoModal);
   if (demoBackdrop) {
     demoBackdrop.addEventListener('click', (e) => {
@@ -3011,7 +2875,6 @@ function initDemoBookingFlow() {
     }
   });
 
-  // --- VALIDATION HELPERS ---
   function showError(input, errorEl, msg) {
     if (input) input.classList.add('has-error');
     if (errorEl) {
@@ -3048,7 +2911,6 @@ function initDemoBookingFlow() {
     }
   });
 
-  // --- FORM SUBMISSION ---
   if (form) {
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -3086,7 +2948,6 @@ function initDemoBookingFlow() {
 
       if (hasError) return;
 
-      // Disable button during submission
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.innerHTML = `
@@ -3117,12 +2978,10 @@ function initDemoBookingFlow() {
 
       lastActiveLead = newLead;
 
-      // 1. Save to local CSV database
       const leads = getLeads();
       leads.unshift(newLead);
       saveLeads(leads);
 
-      // 2. Dispatch to /api/book-demo in background
       try {
         fetch('/api/book-demo', {
           method: 'POST',
@@ -3131,7 +2990,6 @@ function initDemoBookingFlow() {
         }).catch(() => {});
       } catch (err) {}
 
-      // 3. Show follow-through confirmation screen
       setTimeout(() => {
         if (formView) formView.hidden = true;
         if (successView) successView.hidden = false;
@@ -3141,7 +2999,6 @@ function initDemoBookingFlow() {
         if (receiptOrg) receiptOrg.textContent = newLead.organisation;
         if (receiptInquiry) receiptInquiry.textContent = newLead.inquiry;
 
-        // Reset submit button state for next time
         if (submitBtn) {
           submitBtn.disabled = false;
           submitBtn.innerHTML = `
@@ -3162,7 +3019,6 @@ function initDemoBookingFlow() {
     });
   }
 
-  // --- ACTIONS IN SUCCESS VIEW ---
   if (btnDoneDemo) {
     btnDoneDemo.addEventListener('click', closeDemoModal);
   }
@@ -3182,7 +3038,6 @@ function initDemoBookingFlow() {
     });
   }
 
-  // --- ACTIONS IN LEADS DATABASE MODAL ---
   if (btnExportCsv) {
     btnExportCsv.addEventListener('click', () => {
       const leads = getLeads();
@@ -3229,7 +3084,6 @@ function initDemoBookingFlow() {
     hudOpenLeadsBtn.addEventListener('click', openLeadsModal);
   }
 
-  // --- TRIGGER HOOKS ON SITE BUTTONS ---
   if (triggerNav) {
     triggerNav.addEventListener('click', (e) => {
       e.preventDefault();
@@ -3297,18 +3151,13 @@ function initDemoBookingFlow() {
     });
   });
 
-  // Export globally for cross-system bridges
   window.openDemoModal = openDemoModal;
 
-  // Initial render of badges and leads
   const initialLeads = getLeads();
   updateLeadsCount(initialLeads.length);
 }
 
 
-/* ==========================================================================
-   CHAPTER/SECTION PILLS: click sound feedback only
-   ========================================================================== */
 function initChapterNav() {
   const nav = document.getElementById('chapter-nav');
   if (!nav) return;
@@ -3326,11 +3175,6 @@ function initChapterNav() {
 }
 
 
-/* ==========================================================================
-   ENOS™ PLATFORM ARCHITECTURE & STACK EXPLORER
-   Interactive 4-layer architectural deep-dive with protocol specs, verified
-   deployments, and cross-section bridges to the simulator and calculator.
-   ========================================================================== */
 function initEnOSStackExplorer() {
   const section = document.getElementById('enos-stack');
   if (!section) return;
@@ -3411,14 +3255,12 @@ function initEnOSStackExplorer() {
     const data = stackData[layerNum];
     if (!data) return;
 
-    // Update buttons
     layerButtons.forEach(btn => {
       const isCurrent = btn.dataset.layer === layerNum;
       btn.classList.toggle('active', isCurrent);
       btn.setAttribute('aria-selected', isCurrent ? 'true' : 'false');
     });
 
-    // Animate detail card
     const detailCard = document.getElementById('stack-detail-card');
     if (detailCard) {
       detailCard.style.opacity = '0.4';
@@ -3429,7 +3271,6 @@ function initEnOSStackExplorer() {
       }, 140);
     }
 
-    // Update details
     if (levelLabel) levelLabel.textContent = data.level;
     if (titleEl) titleEl.textContent = data.title;
     if (descEl) descEl.textContent = data.desc;
@@ -3455,7 +3296,6 @@ function initEnOSStackExplorer() {
     }
   }
 
-  // Layer button click handler
   layerButtons.forEach(btn => {
     btn.addEventListener('click', () => {
       const layerNum = btn.dataset.layer;
@@ -3475,7 +3315,6 @@ function initEnOSStackExplorer() {
     });
   }
 
-  // Cross-section bridge bar links inside #enos-stack and #engine
   const crossLinks = document.querySelectorAll('.stack-bridge-bar a[href^="#"], .simulator-bridge-bar a[href^="#"], .hero-cta-group a[href^="#"]');
   crossLinks.forEach(link => {
     link.addEventListener('click', (e) => {
@@ -3495,6 +3334,5 @@ function initEnOSStackExplorer() {
     });
   });
 
-  // Default select Layer 4
   selectLayer('4');
 }
